@@ -44,15 +44,16 @@ Birthday-vikash/
 
 ---
 
-## Adding Your 2 Songs (`song.mp3` & `song1.mp3`)
+## Active Soundtrack (`music/`)
 
-Both files inside `music/` are intentionally kept as empty placeholders so you can upload your own favorite tracks:
+Two real 320 kbps stereo MP3 tracks are already included in `music/`:
 
-1. Rename your 1st MP3 song to **`song.mp3`** and replace `music/song.mp3`.
-2. Rename your 2nd MP3 song to **`song1.mp3`** and replace `Happy Birthday — Shanky Goswami (music/)`.
-3. On unlock (30 December 2026, 12:00 AM IST), the player **randomly selects Song 1 or Song 2** and begins playback automatically. When it ends, the other track plays next.
+1. **`music/song.mp3`** — Pujya Rajan Jee special track (~`0:59`, 2.3 MB).
+2. **`music/Happy Birthday ( Official Video ) Shanky Goswami ｜ Vikram Pannu ｜ New Haryanvi Songs Haryanavi 2023.mp3`** — *Happy Birthday — Shanky Goswami & Vikram Pannu* (~`3:39`, 8.4 MB).
 
-> **Tip:** To customize the displayed song titles (English & Hindi), edit `'music.t1.title'` and `'music.t2.title'` inside `script.js`.
+On unlock (**30 December 2026, 12:00 AM IST**), the player **randomly selects Track 1 or Track 2** and begins playback automatically (or on the first touch, click, or scroll if the browser blocks unmuted autoplay). When one finishes, the other plays next.
+
+> **Tip:** To customize the displayed song titles (English & Hindi), edit `'music.t1.title'` and `'music.t2.title'` inside `script.js`. Never rename binary `.mp3` files using GitHub's web editor—rename locally first, then upload.
 
 ---
 
