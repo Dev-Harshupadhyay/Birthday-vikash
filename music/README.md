@@ -1,8 +1,8 @@
-# Music Folder (`song.mp3` & `song1.mp3`)
+# Music Folder
 
-Both real 320 kbps stereo MP3 tracks are restored and active:
+Active 320 kbps stereo MP3 tracks (one plays **randomly** on unlock at 30 December 2026, 12:00 AM IST, and starts on any touch/click/scroll):
 
-1. `song.mp3` — Pujya Rajan Jee special track (~59 sec, 2.3 MB)
-2. `song1.mp3` — *Dhan - Dhan Bhaag Lalanwa* (Bhojpuri Classic, ~5 min 49 sec, 13.9 MB)
+1. `song.mp3` — Pujya Rajan Jee special track (~`0:59`, 2.3 MB)
+2. `Happy Birthday ( Official Video ) Shanky Goswami ｜ Vikram Pannu ｜ New Haryanvi Songs Haryanavi 2023.mp3` — *Happy Birthday — Shanky Goswami & Vikram Pannu* (~`3:39`, 8.4 MB)
 
-> **Important GitHub Tip:** Never use GitHub's web editor **Rename** button on binary `.mp3` files — it can overwrite them with empty text files. Rename them on your phone/PC first, then upload them!
+> **Tip:** Never use GitHub's web UI **Rename** button on binary `.mp3` files (it can overwrite them with empty text files). Rename locally first, then upload.

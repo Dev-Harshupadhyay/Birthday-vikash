@@ -4,7 +4,7 @@
    - Exact 30 December 12:00 AM IST time-lock + live countdown + auto-unlock
    - Owner preview mode via ?preview=true or passcode "3012"
    - Complete English <-> Hindi instant translation toggle (saved locally)
-   - Dual MP3 audio player (music/song.mp3 & music/song1.mp3)
+   - Dual MP3 audio player (music/song.mp3 & Happy Birthday - Shanky Goswami)
    - Fullscreen photo lightbox, 3D poster tilt, interactive birthday cake
    ========================================================================== */
 
@@ -25,14 +25,14 @@
     enablePreview: true,
     previewPasscode: '3012', // DDMM (30 Dec)
 
-    // Two MP3 files in the music/ folder (keep these exact names when adding your songs)
+    // Two MP3 files in the music/ folder (URL-encoded for spaces & Unicode chars on GitHub Pages)
     tracks: [
       {
         src: 'music/song.mp3',
         titleKey: 'music.t1.title'
       },
       {
-        src: 'music/song1.mp3',
+        src: 'music/' + encodeURIComponent('Happy Birthday ( Official Video ) Shanky Goswami ｜ Vikram Pannu ｜ New Haryanvi Songs Haryanavi 2023.mp3'),
         titleKey: 'music.t2.title'
       }
     ]
@@ -140,8 +140,8 @@
       'music.subtitle': 'Plays a random track automatically on unlock — tap or scroll anywhere to start.',
       'music.t1.title': 'Birthday Special Track 1',
       'music.t1.desc': 'Pujya Rajan Jee • Special celebration track.',
-      'music.t2.title': 'Dhan - Dhan Bhaag Lalanwa',
-      'music.t2.desc': 'Bhojpuri Classic • Celebration soundtrack.',
+      'music.t2.title': 'Happy Birthday — Shanky Goswami',
+      'music.t2.desc': 'Vikram Pannu • Haryanvi Birthday Special.',
       'music.tapPlay': 'Play',
       'music.playing': 'Playing',
       'music.paused': 'Paused',
@@ -249,8 +249,8 @@
       'music.subtitle': 'लॉक खुलते ही दोनों में से एक गीत अपने आप चलेगा — शुरू करने के लिए कहीं भी टच या स्क्रॉल करें।',
       'music.t1.title': 'खास जन्मदिन गीत 1',
       'music.t1.desc': 'पूज्य राजन जी • स्पेशल बर्थडे ऑडियो।',
-      'music.t2.title': 'धन - धन भाग ललनवा',
-      'music.t2.desc': 'भोजपुरी क्लासिक • सेलिब्रेशन गीत।',
+      'music.t2.title': 'हैप्पी बर्थडे — शैंकी गोस्वामी',
+      'music.t2.desc': 'विक्रम पन्नू • हरियाणवी बर्थडे स्पेशल गीत।',
       'music.tapPlay': 'चलाएं',
       'music.playing': 'चल रहा है',
       'music.paused': 'रुका हुआ',
@@ -479,7 +479,7 @@
     // Trigger reveal observer for sections
     initScrollReveal();
 
-    // Randomly pick between song.mp3 (0) and song1.mp3 (1) and auto-play on unlock
+    // Randomly pick between track 0 (song.mp3) and track 1 (Happy Birthday - Shanky Goswami) and auto-play
     userManuallyPaused = false;
     pendingAutoplay = true;
     attachGestureListeners();
@@ -695,7 +695,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     DUAL MP3 AUDIO PLAYER (music/song.mp3 & music/song1.mp3)
+     DUAL MP3 AUDIO PLAYER (music/song.mp3 & Happy Birthday - Shanky Goswami)
      ------------------------------------------------------------------------ */
   let audioHasError = false;
   let pendingAutoplay = false;

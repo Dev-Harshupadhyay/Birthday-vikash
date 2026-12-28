@@ -15,7 +15,7 @@
 | Feature | Details |
 | :--- | :--- |
 | **Midnight Time-Lock** | Stays sealed behind a live `Days : Hours : Minutes : Seconds` countdown until **30 December 2026 at 12:00 AM IST**. Unlocks automatically with a gold confetti burst. |
-| **Auto-Play Random Song** | The moment the lock opens on 30 December at midnight, the website **randomly picks** either `music/song.mp3` or `music/song1.mp3` and starts playing it automatically (with seamless tap-anywhere fallback if a browser blocks unmuted autoplay). |
+| **Auto-Play Random Song** | The moment the lock opens on 30 December at midnight, the website **randomly picks** either `music/song.mp3` or `Happy Birthday — Shanky Goswami (music/)` and starts playing it automatically (with seamless tap-anywhere fallback if a browser blocks unmuted autoplay). |
 | **English ↔ Hindi Toggle** | Instant `EN \| हिंदी` switch in the top header translates every heading, countdown label, wish card, letter, cake prompt, lightbox caption, and player status — saved in `localStorage`. |
 | **3 Photos in Editorial Cards** | Hero birthday poster card (`poster-hero.jpg`) with subtle 3D tilt, 2 solo portrait memory cards of Vikash (`vikash-full.jpg`, `vikash-smile.jpg`), and a fullscreen lightbox viewer (`←` `→` `Esc`). Harsh is credited by name with a glowing **`H`** monogram. |
 | **Interactive Birthday Cake** | Blow out the flickering candles to trigger smoke wisps, celebratory canvas confetti, and a revealed birthday blessing. |
@@ -37,8 +37,8 @@ Birthday-vikash/
 │   ├── vikash-full.jpg
 │   └── vikash-smile.jpg
 └── music/
-    ├── song.mp3        # Empty placeholder — replace with your 1st MP3 song
-    ├── song1.mp3       # Empty placeholder — replace with your 2nd MP3 song
+    ├── song.mp3        # Pujya Rajan Jee special track (~0:59, 2.3 MB)
+    ├── Happy Birthday ( Official Video ) Shanky Goswami ｜ Vikram Pannu ｜ New Haryanvi Songs Haryanavi 2023.mp3
     └── README.md
 ```
 
@@ -49,7 +49,7 @@ Birthday-vikash/
 Both files inside `music/` are intentionally kept as empty placeholders so you can upload your own favorite tracks:
 
 1. Rename your 1st MP3 song to **`song.mp3`** and replace `music/song.mp3`.
-2. Rename your 2nd MP3 song to **`song1.mp3`** and replace `music/song1.mp3`.
+2. Rename your 2nd MP3 song to **`song1.mp3`** and replace `Happy Birthday — Shanky Goswami (music/)`.
 3. On unlock (30 December 2026, 12:00 AM IST), the player **randomly selects Song 1 or Song 2** and begins playback automatically. When it ends, the other track plays next.
 
 > **Tip:** To customize the displayed song titles (English & Hindi), edit `'music.t1.title'` and `'music.t2.title'` inside `script.js`.
@@ -99,7 +99,7 @@ const CONFIG = {
 
 ## Quick Hinglish Setup Summary
 
-- `music/song.mp3` aur `music/song1.mp3` mein apne 2 MP3 gaane exact isi naam se daal dena.
+- `music/song.mp3` aur `Happy Birthday — Shanky Goswami (music/)` mein apne 2 MP3 gaane exact isi naam se daal dena.
 - **30 December 2026 raat 12 baje (IST)** site apne aap khulegi aur dono songs mein se koi ek **randomly auto-play** hoga.
 - Agar browser sound block kare to screen par golden button dikhega — kahin bhi ek tap karte hi song turant start ho jayega.
 - Top-right **`EN | हिंदी`** button se poori site English aur Hindi mein switch hoti hai.
