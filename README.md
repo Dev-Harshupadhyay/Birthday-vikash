@@ -20,6 +20,8 @@
 | **4 Photos in Editorial Cards** | Hero poster card with subtle 3D tilt, 3 portrait memory cards, and a fullscreen lightbox viewer with keyboard navigation (`←` `→` `Esc`). |
 | **Interactive Birthday Cake** | Blow out the flickering candles to trigger smoke wisps, celebratory canvas confetti, and a revealed birthday blessing. |
 | **Dual MP3 Vinyl Player** | Docked mini-player with Play/Pause, Next/Previous, Track `1` / `2` switcher, clickable seek bar, mute toggle, animated equalizer bars, and automatic track rotation. |
+| **17th Birthday Glowing Rings** | Animated counter-rotating golden orbital rings around **`17 Years`**, glowing **Harsh ↔ Vikash** duo badge with traveling light dot, and global glowing circle-ripple touch animation on every card and tap. |
+| **Multiple Creative Cards** | 12 unique bilingual birthday cards across **4 distinct CSS card styles** (VIP Ticket, Foil Plaque, Postage Stamp, Velvet Glass) + **4 luxury themes** (*Champagne Noir*, *Royal Emerald*, *Midnight Rose*, *Burgundy Velvet*). Every visit shows a fresh combination and mood, with one-click **Shuffle Cards** & **Change Theme** controls. |
 
 ---
 

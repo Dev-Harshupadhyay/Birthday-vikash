@@ -40,6 +40,48 @@ html[lang="hi"] {
   --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
 }
 
+/* --------------------------------------------------------------------------
+   4 ROTATING LUXURY THEMES (Fresh Mood Every Visit!)
+   -------------------------------------------------------------------------- */
+html[data-theme="emerald"] {
+  --bg: #07100c;
+  --bg-elevated: #0e1a14;
+  --surface: #13221b;
+  --surface-hover: #1a2d24;
+  --border: rgba(209, 173, 106, 0.25);
+  --gold: #d1ad6a;
+  --gold-soft: #edd5a3;
+  --gold-dim: rgba(209, 173, 106, 0.14);
+  --crimson: #2f7d65;
+  --crimson-soft: #4ca388;
+}
+
+html[data-theme="sapphire"] {
+  --bg: #090e17;
+  --bg-elevated: #101826;
+  --surface: #151f30;
+  --surface-hover: #1d2a40;
+  --border: rgba(223, 176, 150, 0.25);
+  --gold: #dfb096;
+  --gold-soft: #f2d1be;
+  --gold-dim: rgba(223, 176, 150, 0.14);
+  --crimson: #45689b;
+  --crimson-soft: #668dc4;
+}
+
+html[data-theme="burgundy"] {
+  --bg: #13090b;
+  --bg-elevated: #1d0e11;
+  --surface: #251317;
+  --surface-hover: #311a1f;
+  --border: rgba(226, 182, 109, 0.25);
+  --gold: #e2b66d;
+  --gold-soft: #f5d8a2;
+  --gold-dim: rgba(226, 182, 109, 0.14);
+  --crimson: #9f2d3f;
+  --crimson-soft: #c74c5f;
+}
+
 *,
 *::before,
 *::after {
@@ -387,7 +429,7 @@ html[lang="hi"] .eyebrow {
 
 .lock-card {
   width: min(100%, 660px);
-  padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.5rem, 4.5vw, 3.25rem);
+  padding: clamp(1.75rem, 3.6vw, 2.75rem) clamp(1.5rem, 4.5vw, 3.1rem);
   border-radius: var(--radius-lg);
   background: linear-gradient(160deg, rgba(27, 21, 18, 0.94), rgba(16, 12, 10, 0.96));
   border: 1px solid var(--border);
@@ -434,7 +476,7 @@ html[lang="hi"] .eyebrow {
 
 .lock-subtitle {
   max-width: 48ch;
-  margin: 0 auto 2.25rem;
+  margin: 0 auto 1.5rem;
   font-size: 0.98rem;
   color: var(--text-muted);
 }
@@ -1728,5 +1770,698 @@ html[lang="hi"] .memory-meta {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   CREATIVE BIRTHDAY CARDS DECK — 4 DISTINCT PREMIUM CSS CARD ARCHETYPES
+   (Different card selection & theme mood every single visit!)
+   ========================================================================== */
+.deck-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.deck-header .section-heading {
+  margin-bottom: 0;
+}
+
+.deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: var(--gold-dim);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+html[lang="hi"] .theme-chip {
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: 0.82rem;
+}
+
+.theme-chip::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.deck-btn {
+  padding: 0.68rem 1.25rem;
+  font-size: 0.84rem;
+}
+
+.creative-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.65rem;
+}
+
+/* Base Creative Card */
+.creative-card {
+  position: relative;
+  min-height: 245px;
+  padding: 2rem 1.85rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  overflow: hidden;
+  transition: transform 0.38s var(--ease), border-color 0.35s ease, box-shadow 0.38s ease;
+  animation: dealCardIn 0.58s var(--ease) both;
+}
+
+.creative-card:nth-child(2) { animation-delay: 0.07s; }
+.creative-card:nth-child(3) { animation-delay: 0.14s; }
+.creative-card:nth-child(4) { animation-delay: 0.21s; }
+
+@keyframes dealCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.cc-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+html[lang="hi"] .cc-badge {
+  letter-spacing: 0.03em;
+  font-size: 0.78rem;
+}
+
+.cc-edition {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+.cc-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.45rem;
+}
+
+.cc-quote {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+.cc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--gold-soft);
+  position: relative;
+  z-index: 2;
+}
+
+.cc-from {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.cc-date {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Archetype 1: VIP Golden Birthday Ticket (perforated notches!) --- */
+.cc--ticket {
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg-elevated) 100%);
+  border: 1px dashed rgba(212, 175, 106, 0.48);
+  box-shadow: var(--shadow-card);
+  padding-left: 2.15rem;
+  padding-right: 2.15rem;
+}
+
+.cc--ticket::before,
+.cc--ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px dashed rgba(212, 175, 106, 0.48);
+  transform: translateY(-50%);
+  z-index: 3;
+}
+
+.cc--ticket::before { left: -13px; }
+.cc--ticket::after { right: -13px; }
+
+.cc--ticket .cc-footer {
+  border-top-style: dashed;
+  border-top-color: var(--border);
+}
+
+.cc--ticket:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+/* --- Archetype 2: Embossed Champagne Foil Plaque (shimmer sweep!) --- */
+.cc--foil {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(212, 175, 106, 0.12), var(--surface) 45%, var(--bg-elevated));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 6px var(--bg-elevated), inset 0 0 0 7px rgba(212, 175, 106, 0.2), var(--shadow-card);
+}
+
+.cc--foil::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 240, 200, 0.14) 50%, transparent 62%);
+  transform: translateX(-65%);
+  transition: transform 0.85s var(--ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cc--foil:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-soft);
+}
+
+.cc--foil:hover::after {
+  transform: translateX(65%);
+}
+
+/* --- Archetype 3: Editorial Postage Stamp Card (subtle tilt + crimson seal!) --- */
+.cc--stamp {
+  border-radius: 14px;
+  background: linear-gradient(168deg, var(--surface-hover), var(--bg-elevated));
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-0.75deg);
+}
+
+.cc--stamp::before {
+  content: '30·12';
+  position: absolute;
+  top: 1.2rem;
+  right: 1.25rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  border: 1.5px solid rgba(255, 240, 210, 0.3);
+  background: radial-gradient(circle at 35% 30%, var(--crimson-soft), var(--crimson) 75%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  transform: rotate(9deg);
+  z-index: 1;
+}
+
+.cc--stamp .cc-edition {
+  display: none;
+}
+
+.cc--stamp .cc-title,
+.cc--stamp .cc-badge {
+  padding-right: 4rem;
+}
+
+.cc--stamp:hover {
+  transform: rotate(0deg) translateY(-6px);
+  border-color: var(--border);
+}
+
+/* --- Archetype 4: Atelier Velvet Glass Card (oversized serif numeral + corner ticks!) --- */
+.cc--glass {
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(12, 9, 8, 0.45));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.cc--glass::before {
+  content: attr(data-num);
+  position: absolute;
+  right: 1.15rem;
+  bottom: 0.3rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 6.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cc--glass:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+/* Smooth theme transition */
+html,
+body,
+.topbar,
+.lock-card,
+.memory-card,
+.wish-card,
+.letter-card,
+.cake-card,
+.track-card {
+  transition: background-color 0.45s ease, border-color 0.4s ease;
+}
+
+@media (max-width: 900px) {
+  .creative-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .deck-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cc--stamp {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   17TH BIRTHDAY GLOWING ORBITAL RINGS & GLOBAL TOUCH RIPPLE ANIMATIONS
+   ========================================================================== */
+
+/* Subtle glowing ring on brand monogram & lock emblem */
+.brand-monogram {
+  position: relative;
+}
+
+.brand-monogram::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: 0.45;
+  animation: pulseRingSoft 2.8s ease-in-out infinite;
+}
+
+.lock-emblem {
+  position: relative;
+  box-shadow: 0 0 28px rgba(212, 175, 106, 0.24);
+}
+
+.lock-emblem::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold);
+  opacity: 0.48;
+  animation: orbitSpin 14s linear infinite;
+}
+
+.lock-emblem::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: 0.22;
+  animation: pulseRingSoft 3s ease-in-out infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulseRingSoft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.14;
+  }
+}
+
+/* 17th Birthday Milestone Showcase */
+.milestone-section {
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.milestone-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2rem, 5vw, 3.25rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--surface), var(--bg-elevated));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.milestone-card::before {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  left: -60px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-dim), transparent 68%);
+  pointer-events: none;
+}
+
+.orbit-ring-btn {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--gold-soft);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease);
+}
+
+.orbit-ring-btn:hover {
+  transform: scale(1.04);
+}
+
+.orbit-ring-btn:active {
+  transform: scale(0.95);
+}
+
+.orbit-glow-halo {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 106, 0.22) 0%, rgba(212, 175, 106, 0.04) 62%, transparent 72%);
+  box-shadow: 0 0 42px rgba(212, 175, 106, 0.26);
+  animation: pulseRingSoft 3.2s ease-in-out infinite;
+}
+
+.orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 106, 0.45));
+}
+
+.orbit-svg--outer {
+  animation: orbitSpin 12s linear infinite;
+}
+
+.orbit-svg--inner {
+  animation: orbitSpinReverse 16s linear infinite;
+}
+
+.orbit-ring-btn.is-bursting .orbit-svg--outer {
+  animation-duration: 1.6s;
+}
+
+.orbit-core {
+  position: relative;
+  z-index: 2;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--bg-elevated), var(--bg));
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 28px rgba(212, 175, 106, 0.12), 0 0 30px rgba(0, 0, 0, 0.55);
+}
+
+.orbit-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 4.1rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--gold-soft);
+  text-shadow: 0 0 24px rgba(212, 175, 106, 0.45);
+}
+
+.orbit-unit {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+html[lang="hi"] .orbit-unit {
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+}
+
+.milestone-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.milestone-desc {
+  max-width: 52ch;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+/* Harsh --- glowing circle line --- Vikash bar */
+.duo-ring-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 440px;
+  margin-bottom: 1rem;
+}
+
+.duo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 1.05rem 0.35rem 0.38rem;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  box-shadow: 0 0 20px rgba(212, 175, 106, 0.12);
+}
+
+.duo-avatar-ring {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 0deg, var(--gold-soft), transparent, var(--gold), transparent, var(--gold-soft));
+  flex-shrink: 0;
+  display: block;
+  overflow: hidden;
+  box-shadow: 0 0 14px rgba(212, 175, 106, 0.35);
+}
+
+.duo-avatar-ring img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 12%;
+  border: 2px solid var(--bg);
+}
+
+.duo-connector {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft));
+  box-shadow: 0 0 12px rgba(212, 175, 106, 0.55);
+  overflow: visible;
+}
+
+.duo-connector-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 12px var(--gold-soft);
+  transform: translate(-50%, -50%);
+  animation: travelGlow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes travelGlow {
+  0% { left: 4%; }
+  100% { left: 96%; }
+}
+
+.milestone-tap-hint {
+  font-size: 0.8rem;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* Glowing ring around Harsh's letter avatar */
+.letter-avatar {
+  box-shadow: 0 0 0 4px rgba(212, 175, 106, 0.16), 0 0 22px rgba(212, 175, 106, 0.35);
+}
+
+/* Touch / Click Glowing Circle Ripple + Sparkle Ring on EVERYTHING */
+.touch-ring {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-soft);
+  box-shadow: 0 0 18px rgba(212, 175, 106, 0.72), inset 0 0 10px rgba(212, 175, 106, 0.35);
+  pointer-events: none;
+  z-index: 120;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: touchRingBurst 0.65s var(--ease) forwards;
+}
+
+.touch-ring--outer {
+  border-width: 1px;
+  border-style: dashed;
+  animation: touchRingOuter 0.82s var(--ease) forwards;
+}
+
+@keyframes touchRingBurst {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4.2);
+  }
+}
+
+@keyframes touchRingOuter {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(5.6) rotate(90deg);
+  }
+}
+
+/* Subtle golden glow + press bounce when touching any card */
+.memory-card.is-touched,
+.wish-card.is-touched,
+.creative-card.is-touched,
+.letter-card.is-touched,
+.cake-card.is-touched,
+.track-card.is-touched,
+.poster-card.is-touched,
+.milestone-card.is-touched {
+  border-color: var(--gold-soft) !important;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 34px rgba(212, 175, 106, 0.28), var(--shadow-card) !important;
+  transform: scale(0.985) !important;
+}
+
+@media (max-width: 820px) {
+  .milestone-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .milestone-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .duo-ring-bar {
+    margin-left: auto;
+    margin-right: auto;
   }
 }

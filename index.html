@@ -33,6 +33,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Page sections">
       <a href="#memories" data-i18n="nav.memories">Memories</a>
       <a href="#wishes" data-i18n="nav.wishes">Wishes</a>
+      <a href="#creative-deck" data-i18n="nav.cards">Cards</a>
       <a href="#letter" data-i18n="nav.letter">Letter</a>
       <a href="#cake" data-i18n="nav.cake">Cake</a>
       <a href="#soundtrack" data-i18n="nav.music">Music</a>
@@ -63,7 +64,7 @@
       </div>
 
       <p class="eyebrow" data-i18n="lock.eyebrow">A Birthday Surprise from Harsh</p>
-      <h1 class="lock-title" data-i18n="lock.title">Opening Soon for Vikash</h1>
+      <h1 class="lock-title" data-i18n="lock.title">Turning 17 — Opening Soon for Vikash</h1>
       <p class="lock-subtitle" data-i18n="lock.subtitle">
         This private celebration unlocks automatically at midnight on 30 December (12:00 AM IST).
       </p>
@@ -141,7 +142,7 @@
     <!-- HERO SECTION -->
     <section id="hero" class="hero section">
       <div class="hero-copy reveal">
-        <p class="eyebrow" data-i18n="hero.eyebrow">A Birthday Wish from Harsh • 30 December</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Turning 17 • A Birthday Wish from Harsh • 30 December</p>
         <h1 class="hero-title" data-i18n="hero.title">Happy Birthday, Vikash</h1>
         <p class="hero-lead" data-i18n="hero.lead">
           Life is brighter, louder, and far more unforgettable with a best friend like you. Here is to your dreams, your laughter, and every milestone waiting ahead.
@@ -178,6 +179,57 @@
             <span class="poster-caption-note" data-i18n="hero.cardHint">Tap photo to view full screen</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- 17TH BIRTHDAY GLOWING ORBITAL RING SHOWCASE (Harsh × Vikash) -->
+    <section id="milestone-17" class="section milestone-section">
+      <div class="milestone-card reveal">
+        <button type="button" class="orbit-ring-btn" id="orbit-17-btn" aria-label="Tap to celebrate 17th birthday">
+          <span class="orbit-glow-halo" aria-hidden="true"></span>
+          <svg class="orbit-svg orbit-svg--outer" viewBox="0 0 260 260" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="currentColor" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0.95" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="120" fill="none" stroke="url(#ringGrad1)" stroke-width="2" />
+            <circle cx="130" cy="10" r="5" fill="currentColor" />
+            <circle cx="130" cy="250" r="4" fill="currentColor" opacity="0.7" />
+          </svg>
+          <svg class="orbit-svg orbit-svg--inner" viewBox="0 0 260 260" aria-hidden="true">
+            <circle cx="130" cy="130" r="98" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 9" opacity="0.65" />
+            <circle cx="228" cy="130" r="4" fill="currentColor" />
+          </svg>
+          <span class="orbit-core">
+            <span class="orbit-num">17</span>
+            <span class="orbit-unit" data-i18n="milestone.years">Years</span>
+          </span>
+        </button>
+
+        <div class="milestone-copy">
+          <p class="eyebrow" data-i18n="milestone.eyebrow">Chapter 17 • Best Friends Forever</p>
+          <h2 class="section-title" data-i18n="milestone.title">Happy 17th Birthday, Vikash</h2>
+          <p class="milestone-desc" data-i18n="milestone.desc">
+            Seventeen looks unforgettable on you, bro. Tap the glowing ring anytime to burst golden confetti — celebrating real friendship between Harsh &amp; Vikash.
+          </p>
+          <div class="duo-ring-bar">
+            <span class="duo-pill">
+              <span class="duo-avatar-ring"><img src="images/best-friend.jpg" alt="Harsh" /></span>
+              <span data-i18n="milestone.harsh">Harsh</span>
+            </span>
+            <span class="duo-connector" aria-hidden="true">
+              <span class="duo-connector-dot"></span>
+            </span>
+            <span class="duo-pill">
+              <span class="duo-avatar-ring"><img src="images/vikash-smile.jpg" alt="Vikash" /></span>
+              <span data-i18n="milestone.vikash">Vikash</span>
+            </span>
+          </div>
+          <p class="milestone-tap-hint" data-i18n="milestone.tapHint">Tap the glowing 17 ring for a surprise burst</p>
+        </div>
       </div>
     </section>
 
@@ -302,6 +354,39 @@
           <h3 class="wish-title" data-i18n="wishes.w4.title">Always Blessed</h3>
           <p class="wish-desc" data-i18n="wishes.w4.desc">May grace guide your choices, kindness surround your path, and good fortune quietly follow wherever you go.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- MULTIPLE CREATIVE CARDS DECK (Different combination & theme every visit!) -->
+    <section id="creative-deck" class="section">
+      <div class="deck-header reveal">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="deck.eyebrow">Fresh Edition Every Visit</p>
+          <h2 class="section-title" data-i18n="deck.title">Creative Birthday Cards</h2>
+          <p class="section-subtitle" data-i18n="deck.subtitle">Every time you open or shuffle, a brand-new set of premium CSS cards and wishes from Harsh appears.</p>
+        </div>
+
+        <div class="deck-controls">
+          <span class="theme-chip" id="theme-chip">Champagne Noir</span>
+          <button type="button" class="btn btn-secondary deck-btn" id="theme-cycle-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span data-i18n="deck.themeBtn">Change Theme</span>
+          </button>
+          <button type="button" class="btn btn-primary deck-btn" id="shuffle-cards-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+            <span data-i18n="deck.shuffleBtn">Show Different Cards</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="creative-grid" id="creative-grid" aria-live="polite">
+        <!-- Populated dynamically with 4 distinct premium CSS card styles every visit -->
       </div>
     </section>
 

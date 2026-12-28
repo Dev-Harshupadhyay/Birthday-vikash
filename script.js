@@ -48,12 +48,18 @@
       'brand.date': '30 December',
       'nav.memories': 'Memories',
       'nav.wishes': 'Wishes',
+      'nav.cards': 'Cards',
+      'deck.eyebrow': 'Fresh Edition Every Visit',
+      'deck.title': 'Creative Birthday Cards',
+      'deck.subtitle': 'Every time you open or shuffle, a brand-new set of premium CSS cards and wishes from Harsh appears.',
+      'deck.themeBtn': 'Change Theme',
+      'deck.shuffleBtn': 'Show Different Cards',
       'nav.letter': 'Letter',
       'nav.cake': 'Cake',
       'nav.music': 'Music',
 
       'lock.eyebrow': 'A Birthday Surprise from Harsh',
-      'lock.title': 'Opening Soon for Vikash',
+      'lock.title': 'Turning 17 — Opening Soon for Vikash',
       'lock.subtitle': 'This private celebration unlocks automatically at midnight on 30 December (12:00 AM IST).',
       'lock.days': 'Days',
       'lock.hours': 'Hours',
@@ -72,7 +78,14 @@
       'preview.banner': 'Preview Mode — Public visitors stay locked until 30 December, 12:00 AM IST.',
       'preview.relock': 'Return to Lock Screen',
 
-      'hero.eyebrow': 'A Birthday Wish from Harsh • 30 December',
+      'hero.eyebrow': 'Turning 17 • A Birthday Wish from Harsh • 30 December',
+      'milestone.years': 'Years',
+      'milestone.eyebrow': 'Chapter 17 • Best Friends Forever',
+      'milestone.title': 'Happy 17th Birthday, Vikash',
+      'milestone.desc': 'Seventeen looks unforgettable on you, bro. Tap the glowing ring anytime to burst golden confetti — celebrating real friendship between Harsh & Vikash.',
+      'milestone.harsh': 'Harsh',
+      'milestone.vikash': 'Vikash',
+      'milestone.tapHint': 'Tap the glowing 17 ring for a surprise burst',
       'hero.title': 'Happy Birthday, Vikash',
       'hero.lead': 'Life is brighter, louder, and far more unforgettable with a best friend like you. Here is to your dreams, your laughter, and every milestone waiting ahead.',
       'hero.ctaPrimary': 'Explore Memories',
@@ -144,12 +157,18 @@
       'brand.date': '30 दिसंबर',
       'nav.memories': 'यादें',
       'nav.wishes': 'दुआएं',
+      'nav.cards': 'कार्ड्स',
+      'deck.eyebrow': 'हर बार नया अंदाज़',
+      'deck.title': 'क्रिएटिव बर्थडे कार्ड्स',
+      'deck.subtitle': 'हर बार वेबसाइट खोलने या शफल करने पर हर्ष की तरफ से नए प्रीमियम CSS कार्ड्स और शुभकामनाएं दिखेंगी।',
+      'deck.themeBtn': 'थीम बदलें',
+      'deck.shuffleBtn': 'नए कार्ड देखें',
       'nav.letter': 'संदेश',
       'nav.cake': 'केक',
       'nav.music': 'संगीत',
 
       'lock.eyebrow': 'हर्ष की तरफ से खास जन्मदिन सरप्राइज',
-      'lock.title': 'विकास के लिए जल्द खुल रहा है',
+      'lock.title': '17वां जन्मदिन — विकास के लिए जल्द खुल रहा है',
       'lock.subtitle': 'यह प्राइवेट बर्थडे वेबसाइट 30 दिसंबर को रात ठीक 12:00 बजे (IST) अपने आप खुल जाएगी।',
       'lock.days': 'दिन',
       'lock.hours': 'घंटे',
@@ -168,7 +187,14 @@
       'preview.banner': 'प्रीव्यू मोड — बाकी सभी के लिए यह पेज 30 दिसंबर रात 12:00 बजे तक लॉक रहेगा।',
       'preview.relock': 'लॉक स्क्रीन पर वापस जाएं',
 
-      'hero.eyebrow': 'हर्ष की तरफ से जन्मदिन की शुभकामना • 30 दिसंबर',
+      'hero.eyebrow': '17वां जन्मदिन • हर्ष की तरफ से शुभकामना • 30 दिसंबर',
+      'milestone.years': 'साल',
+      'milestone.eyebrow': 'अध्याय 17 • पक्की दोस्ती हमेशा',
+      'milestone.title': '17वां जन्मदिन मुबारक हो, विकास',
+      'milestone.desc': '17 साल का यह खास सफर तुम्हारे लिए बेमिसाल हो, भाई। चमकती हुई रिंग पर टच करके सुनहरे कंफ़ेटी का सरप्राइज पाओ — हर्ष और विकास की सच्ची दोस्ती के नाम।',
+      'milestone.harsh': 'हर्ष',
+      'milestone.vikash': 'विकास',
+      'milestone.tapHint': 'सरप्राइज बस्ट के लिए चमकती 17 रिंग पर टैप करें',
       'hero.title': 'जन्मदिन मुबारक हो, विकास',
       'hero.lead': 'तुम्हारे जैसे सच्चे दोस्त के साथ ज़िंदगी और भी खूबसूरत और यादगार बन जाती है। यह दिन तुम्हारे सपनों, हंसी और आने वाली हर बड़ी कामयाबी के नाम है।',
       'hero.ctaPrimary': 'यादें देखें',
@@ -303,7 +329,13 @@
     lightboxNext: document.getElementById('lightbox-next'),
     lightboxTriggers: Array.from(document.querySelectorAll('.lightbox-trigger')),
 
-    confettiCanvas: document.getElementById('confetti-canvas')
+    confettiCanvas: document.getElementById('confetti-canvas'),
+    creativeGrid: document.getElementById('creative-grid'),
+    shuffleCardsBtn: document.getElementById('shuffle-cards-btn'),
+    themeCycleBtn: document.getElementById('theme-cycle-btn'),
+    themeChip: document.getElementById('theme-chip'),
+    heroLead: document.querySelector('.hero-lead'),
+    galleryGrid: document.querySelector('.gallery-grid')
   };
 
   /* ------------------------------------------------------------------------
@@ -367,8 +399,11 @@
         node.textContent = t(key);
       });
 
-      // Keep audio player labels synced
+      // Keep audio player labels & creative cards synced
       updateTrackUI();
+      renderThemeChip();
+      renderHeroLead();
+      renderCreativeDeck(false);
 
       // Update open lightbox captions if visible
       if (!els.lightbox.hidden) {
@@ -929,7 +964,7 @@
   }
 
   els.lightboxTriggers.forEach((img, idx) => {
-    img.addEventListener('click', () => openLightbox(idx));
+    img.onclick = () => openLightbox(idx);
   });
 
   els.lightboxClose.addEventListener('click', closeLightbox);
@@ -949,6 +984,334 @@
       openLightbox(currentLightboxIndex - 1);
     }
   });
+
+  /* ------------------------------------------------------------------------
+     ROTATING THEMES & 12 CREATIVE PREMIUM CSS CARDS (Different Every Visit!)
+     ------------------------------------------------------------------------ */
+  const THEMES = [
+    { id: 'champagne', en: 'Champagne Noir', hi: 'शैंपेन नोयर' },
+    { id: 'emerald',   en: 'Royal Emerald',  hi: 'रॉयल एमरल्ड' },
+    { id: 'sapphire',  en: 'Midnight Rose',  hi: 'मिडनाइट रोज़' },
+    { id: 'burgundy',  en: 'Burgundy Velvet', hi: 'बरगंडी वेलवेट' }
+  ];
+
+  const HERO_LEADS = [
+    {
+      en: 'Life is brighter, louder, and far more unforgettable with a best friend like you. Here is to your dreams, your laughter, and every milestone waiting ahead.',
+      hi: 'तुम्हारे जैसे सच्चे दोस्त के साथ ज़िंदगी और भी खूबसूरत और यादगार बन जाती है। यह दिन तुम्हारे सपनों, हंसी और आने वाली हर बड़ी कामयाबी के नाम है।'
+    },
+    {
+      en: 'Another year stronger, wiser, and bolder. From late-night talks to big celebrations, thank you for being a true brother in every season.',
+      hi: 'एक और साल और ज़्यादा दमदार, समझदार और शानदार। देर रात की बातों से बड़े जश्न तक, हर मौसम में सच्चा भाई बने रहने के लिए शुक्रिया।'
+    },
+    {
+      en: 'May 30 December 2026 mark the start of your finest chapter yet—packed with calm peace, fearless ambition, and victories we celebrate side by side.',
+      hi: '30 दिसंबर 2026 तुम्हारे जीवन के सबसे बेहतरीन अध्याय की शुरुआत बने—सुकून, बड़े हौसले और उन जीतों के साथ जिनका जश्न हम साथ मनाएं।'
+    },
+    {
+      en: 'Some friendships need no introduction—just real loyalty and timeless smiles. Wishing you endless blessings and unstoppable growth, Vikash.',
+      hi: 'कुछ दोस्ती को किसी परिचय की ज़रूरत नहीं होती—बस सच्चा साथ और प्यारी मुस्कान। तुम्हें ढेरों दुआएं और बेहिसाब तरक्की मिले, विकास।'
+    }
+  ];
+
+  const CREATIVE_CARDS_POOL = [
+    {
+      id: 'vip-pass', style: 'cc--ticket', num: '01',
+      badgeEn: 'VIP Midnight Pass', badgeHi: 'वीआईपी मिडनाइट पास',
+      titleEn: 'Admit One: Birthday Legend', titleHi: 'खास एंट्री: बर्थडे लेजेंड',
+      quoteEn: 'Front-row access to non-stop laughter, big victories, and unforgettable memories all through 2027.',
+      quoteHi: 'पूरे 2027 में हंसी, बड़ी जीतों और न भुलाने वाली यादों का स्पेशल वीआईपी पास।',
+      fromEn: 'Issued by Harsh', fromHi: 'हर्ष की तरफ से'
+    },
+    {
+      id: 'foil-toast', style: 'cc--foil', num: '02',
+      badgeEn: 'Golden Plaque', badgeHi: 'गोल्डन सम्मान',
+      titleEn: 'Brotherhood Award', titleHi: 'सच्ची दोस्ती सम्मान',
+      quoteEn: 'Presented to Vikash for always showing up with honesty, good energy, and zero drama.',
+      quoteHi: 'हमेशा सच्चाई, अच्छी एनर्जी और पक्की यारी निभाने के लिए विकास को दिल से सम्मान।',
+      fromEn: 'With respect, Harsh', fromHi: 'दिल से, हर्ष'
+    },
+    {
+      id: 'stamp-letter', style: 'cc--stamp', num: '03',
+      badgeEn: 'Midnight Postcard', badgeHi: 'मिडनाइट पोस्टकार्ड',
+      titleEn: 'Keep That Smile Loud', titleHi: 'यह मुस्कान हमेशा रहे',
+      quoteEn: 'No stress, no doubt—whatever waits next year, you have the heart to handle it and win.',
+      quoteHi: 'न कोई चिंता न कोई डर—आने वाले साल की हर चुनौती जीतने का दम तुम्हारे अंदर है।',
+      fromEn: 'Sent by Harsh', fromHi: 'हर्ष द्वारा'
+    },
+    {
+      id: 'glass-promise', style: 'cc--glass', num: '04',
+      badgeEn: 'Best Friend Promise', badgeHi: 'पक्के दोस्त का वादा',
+      titleEn: 'Always In Your Corner', titleHi: 'हर मोड़ पर तुम्हारे साथ',
+      quoteEn: 'Whether we talk daily or get busy chasing goals, one call away is a promise that never expires.',
+      quoteHi: 'चाहे रोज़ बात हो या काम में व्यस्त हों, एक कॉल पर हाज़िर रहने का वादा हमेशा पक्का रहेगा।',
+      fromEn: 'Promise from Harsh', fromHi: 'हर्ष का वादा'
+    },
+    {
+      id: 'ticket-chapter', style: 'cc--ticket', num: '05',
+      badgeEn: 'Boarding Pass 2027', badgeHi: 'बोर्डिंग पास 2027',
+      titleEn: 'Destination: Big Dreams', titleHi: 'मंज़िल: बड़े सपने',
+      quoteEn: 'Flight 30-12 departs at midnight. Pack confidence, gratitude, and room for huge blessings.',
+      quoteHi: 'फ्लाइट 30-12 रात 12 बजे रवाना। आत्मविश्वास और बड़ी खुशियों के लिए तैयार हो जाओ।',
+      fromEn: 'Captain Harsh', fromHi: 'दोस्त हर्ष'
+    },
+    {
+      id: 'foil-blessings', style: 'cc--foil', num: '06',
+      badgeEn: 'Special Blessing', badgeHi: 'खास आशीर्वाद',
+      titleEn: 'Peace Over Pressure', titleHi: 'सुकून और संतुलन',
+      quoteEn: 'May your hard work bring calm mornings, proud parents, and success that feels deeply fulfilling.',
+      quoteHi: 'तुम्हारी मेहनत से सुबहें सुकून भरी हों, परिवार गर्व करे और सच्ची कामयाबी मिले।',
+      fromEn: 'Prayer by Harsh', fromHi: 'हर्ष की दुआ'
+    },
+    {
+      id: 'stamp-vibes', style: 'cc--stamp', num: '07',
+      badgeEn: 'Vibe Edition', badgeHi: 'स्पेशल वाइब',
+      titleEn: 'Zero Fake Energy', titleHi: 'सबसे असली यारी',
+      quoteEn: 'Real friends are rare in a noisy world—glad I found one who stays genuine every single time.',
+      quoteHi: 'शोर भरी दुनिया में सच्चे दोस्त कम मिलते हैं—खुशी है कि तुम जैसा असली भाई साथ है।',
+      fromEn: 'Always, Harsh', fromHi: 'हमेशा, हर्ष'
+    },
+    {
+      id: 'glass-growth', style: 'cc--glass', num: '08',
+      badgeEn: 'Power Note', badgeHi: 'जोश भरा संदेश',
+      titleEn: 'Level Up Fearlessly', titleHi: 'बिना डरे आगे बढ़ो',
+      quoteEn: 'Bet on yourself this year. Learn fast, stay humble, and let your progress speak louder than words.',
+      quoteHi: 'इस साल खुद पर भरोसा रखो। तेज़ सीखो, विनम्र रहो और अपनी कामयाबी से जवाब दो।',
+      fromEn: 'Cheers, Harsh', fromHi: 'तुम्हारा हर्ष'
+    },
+    {
+      id: 'ticket-laugh', style: 'cc--ticket', num: '09',
+      badgeEn: 'Fun Voucher', badgeHi: 'मस्ती वाउचर',
+      titleEn: 'Unlimited Inside Jokes', titleHi: 'बेशुमार हंसी-मज़ाक',
+      quoteEn: 'Good for endless tea breaks, random photo shoots, and laughing till our stomachs hurt.',
+      quoteHi: 'चाय की बैठकों, अचानक क्लिक फ़ोटो और पेट दर्द होने तक हंसने का अनलिमिटेड पास।',
+      fromEn: 'Redeem with Harsh', fromHi: 'हर्ष के साथ'
+    },
+    {
+      id: 'foil-shine', style: 'cc--foil', num: '10',
+      badgeEn: 'Gold Edition', badgeHi: 'गोल्ड एडिशन',
+      titleEn: 'Stay Golden, Vikash', titleHi: 'ऐसे ही चमकते रहो',
+      quoteEn: 'Never shrink your personality to fit small rooms. You were meant to shine brightly and kindly.',
+      quoteHi: 'अपनी चमक कभी कम मत होने देना। तुम बड़ी राहों और अच्छी रोशनी के लिए बने हो।',
+      fromEn: 'Warmly, Harsh', fromHi: 'प्यार से, हर्ष'
+    },
+    {
+      id: 'stamp-health', style: 'cc--stamp', num: '11',
+      badgeEn: 'Year-Round Wish', badgeHi: 'पूरे साल की दुआ',
+      titleEn: 'Strong Mind & Body', titleHi: 'मज़बूत मन और सेहत',
+      quoteEn: 'Before money, fame, or trophies—may you always wake up healthy, rested, and genuinely happy.',
+      quoteHi: 'दौलत और शोहरत से पहले—तुम हर सुबह सेहतमंद, तरोताज़ा और दिल से खुश उठो।',
+      fromEn: 'Wish from Harsh', fromHi: 'हर्ष की शुभकामना'
+    },
+    {
+      id: 'glass-stars', style: 'cc--glass', num: '12',
+      badgeEn: 'Collector Card', badgeHi: 'कलेक्टर कार्ड',
+      titleEn: 'Stories Yet To Happen', titleHi: 'आने वाले सुनहरे पल',
+      quoteEn: 'Our best photos, biggest wins, and loudest celebrations are still waiting ahead of us.',
+      quoteHi: 'हमारी सबसे अच्छी तस्वीरें, सबसे बड़ी जीतें और सबसे बड़ा जश्न अभी आना बाकी है।',
+      fromEn: 'With love, Harsh', fromHi: 'दिल से, हर्ष'
+    }
+  ];
+
+  let currentThemeIndex = 0;
+  let currentHeroLeadIndex = 0;
+  let activeCreativeCards = [];
+
+  function applyTheme(index, save = true) {
+    currentThemeIndex = (index + THEMES.length) % THEMES.length;
+    const theme = THEMES[currentThemeIndex];
+    if (theme.id === 'champagne') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', theme.id);
+    }
+    if (save) {
+      localStorage.setItem('vikash_last_theme', theme.id);
+    }
+    renderThemeChip();
+  }
+
+  function renderThemeChip() {
+    if (!els.themeChip) return;
+    const theme = THEMES[currentThemeIndex];
+    els.themeChip.textContent = currentLang === 'hi' ? theme.hi : theme.en;
+  }
+
+  function pickInitialTheme() {
+    const lastTheme = localStorage.getItem('vikash_last_theme');
+    const candidates = THEMES
+      .map((t, i) => ({ id: t.id, i }))
+      .filter((x) => x.id !== lastTheme);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)] || { i: 0 };
+    applyTheme(chosen.i, true);
+  }
+
+  function pickInitialHeroLead() {
+    const lastIdx = Number(localStorage.getItem('vikash_last_lead'));
+    let idx = Math.floor(Math.random() * HERO_LEADS.length);
+    if (HERO_LEADS.length > 1 && idx === lastIdx) {
+      idx = (idx + 1) % HERO_LEADS.length;
+    }
+    currentHeroLeadIndex = idx;
+    localStorage.setItem('vikash_last_lead', String(idx));
+    renderHeroLead();
+  }
+
+  function renderHeroLead() {
+    if (!els.heroLead) return;
+    const lead = HERO_LEADS[currentHeroLeadIndex];
+    els.heroLead.textContent = currentLang === 'hi' ? lead.hi : lead.en;
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function selectFreshCreativeCards() {
+    const lastKey = localStorage.getItem('vikash_last_deck') || '';
+    const lastIds = new Set(lastKey.split(',').filter(Boolean));
+    // Prefer cards not seen on the immediate previous visit
+    const unseen = shuffleArray(CREATIVE_CARDS_POOL.filter((c) => !lastIds.has(c.id)));
+    const seen = shuffleArray(CREATIVE_CARDS_POOL.filter((c) => lastIds.has(c.id)));
+    const combined = unseen.concat(seen);
+
+    // Try to include all 4 distinct card CSS archetypes in every 4-card deal!
+    const stylesOrder = ['cc--ticket', 'cc--foil', 'cc--stamp', 'cc--glass'];
+    const picked = [];
+    stylesOrder.forEach((st) => {
+      const match = combined.find((c) => c.style === st && !picked.includes(c));
+      if (match) picked.push(match);
+    });
+    for (const c of combined) {
+      if (picked.length >= 4) break;
+      if (!picked.includes(c)) picked.push(c);
+    }
+
+    activeCreativeCards = shuffleArray(picked);
+    localStorage.setItem('vikash_last_deck', activeCreativeCards.map((c) => c.id).join(','));
+    renderCreativeDeck(true);
+  }
+
+  function renderCreativeDeck(animate = true) {
+    if (!els.creativeGrid || !activeCreativeCards.length) return;
+    els.creativeGrid.innerHTML = '';
+
+    activeCreativeCards.forEach((card, idx) => {
+      const article = document.createElement('article');
+      article.className = `creative-card ${card.style}`;
+      article.setAttribute('data-num', card.num);
+      if (!animate) {
+        article.style.animation = 'none';
+      }
+
+      const isHi = currentLang === 'hi';
+      article.innerHTML = `
+        <div class="cc-top">
+          <span class="cc-badge">${isHi ? card.badgeHi : card.badgeEn}</span>
+          <span class="cc-edition">#${card.num}</span>
+        </div>
+        <div>
+          <h3 class="cc-title">${isHi ? card.titleHi : card.titleEn}</h3>
+          <p class="cc-quote">${isHi ? card.quoteHi : card.quoteEn}</p>
+        </div>
+        <div class="cc-footer">
+          <span class="cc-from">${isHi ? card.fromHi : card.fromEn}</span>
+          <span class="cc-date">30·12·2026</span>
+        </div>
+      `;
+      els.creativeGrid.appendChild(article);
+    });
+  }
+
+  function shuffleMemoryCards() {
+    if (!els.galleryGrid) return;
+    const cards = Array.from(els.galleryGrid.querySelectorAll('.memory-card'));
+    if (cards.length < 2) return;
+    const shuffled = shuffleArray(cards);
+    shuffled.forEach((card, idx) => {
+      els.galleryGrid.appendChild(card);
+      const badge = card.querySelector('.memory-index');
+      if (badge) badge.textContent = String(idx + 1).padStart(2, '0');
+    });
+    // Keep lightbox arrow order aligned with displayed card order
+    els.lightboxTriggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
+    els.lightboxTriggers.forEach((img, idx) => {
+      img.onclick = () => openLightbox(idx);
+    });
+  }
+
+  if (els.shuffleCardsBtn) {
+    els.shuffleCardsBtn.addEventListener('click', () => {
+      selectFreshCreativeCards();
+    });
+  }
+
+  if (els.themeCycleBtn) {
+    els.themeCycleBtn.addEventListener('click', () => {
+      applyTheme(currentThemeIndex + 1, true);
+    });
+  }
+
+  pickInitialTheme();
+  pickInitialHeroLead();
+  shuffleMemoryCards();
+  selectFreshCreativeCards();
+
+  /* ------------------------------------------------------------------------
+     17TH BIRTHDAY GLOWING RING BURST & GLOBAL TOUCH RIPPLE ANIMATIONS
+     ------------------------------------------------------------------------ */
+  const orbit17Btn = document.getElementById('orbit-17-btn');
+  if (orbit17Btn) {
+    orbit17Btn.addEventListener('click', () => {
+      orbit17Btn.classList.remove('is-bursting');
+      // Force reflow so rapid taps replay fast spin burst
+      void orbit17Btn.offsetWidth;
+      orbit17Btn.classList.add('is-bursting');
+      launchConfetti(110);
+      setTimeout(() => orbit17Btn.classList.remove('is-bursting'), 1500);
+    });
+  }
+
+  function spawnTouchRings(x, y) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+
+    const inner = document.createElement('span');
+    inner.className = 'touch-ring';
+    inner.style.left = `${x}px`;
+    inner.style.top = `${y}px`;
+    document.body.appendChild(inner);
+
+    const outer = document.createElement('span');
+    outer.className = 'touch-ring touch-ring--outer';
+    outer.style.left = `${x}px`;
+    outer.style.top = `${y}px`;
+    document.body.appendChild(outer);
+
+    setTimeout(() => {
+      inner.remove();
+      outer.remove();
+    }, 860);
+  }
+
+  // Trigger glowing circular ring ripple + soft card glow flash on ANY touch/click
+  document.addEventListener('pointerdown', (e) => {
+    spawnTouchRings(e.clientX, e.clientY);
+
+    const card = e.target && e.target.closest
+      ? e.target.closest('.memory-card, .wish-card, .creative-card, .letter-card, .cake-card, .track-card, .poster-card, .milestone-card')
+      : null;
+
+    if (card) {
+      card.classList.add('is-touched');
+      setTimeout(() => card.classList.remove('is-touched'), 280);
+    }
+  }, { passive: true });
 
   /* ------------------------------------------------------------------------
      INITIALIZE APP
