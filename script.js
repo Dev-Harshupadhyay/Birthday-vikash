@@ -1,8 +1,8 @@
 /* ==========================================================================
    VIKASH BIRTHDAY WEBSITE — LOGIC
    Features:
-   - Exact 30 October 12:00 AM IST time-lock + live countdown + auto-unlock
-   - Owner preview mode via ?preview=true or passcode "3010"
+   - Exact 30 December 12:00 AM IST time-lock + live countdown + auto-unlock
+   - Owner preview mode via ?preview=true or passcode "3012"
    - Complete English <-> Hindi instant translation toggle (saved locally)
    - Dual MP3 audio player (music/song.mp3 & music/song1.mp3)
    - Fullscreen photo lightbox, 3D poster tilt, interactive birthday cake
@@ -15,15 +15,15 @@
      EASY OWNER CONFIGURATION (Edit these values anytime)
      ------------------------------------------------------------------------ */
   const CONFIG = {
-    // Next upcoming 30 October at 12:00:00 AM IST (UTC+05:30).
+    // Next upcoming 30 December at 12:00:00 AM IST (UTC+05:30).
     // You can also set a fixed ISO string like '2027-10-30T00:00:00+05:30'.
-    unlockMonth: 10, // October (1-12)
+    unlockMonth: 12, // December (1-12)
     unlockDay: 30,   // 30th
     unlockOffset: '+05:30', // IST
 
     // Set to false before sending if you want zero preview bypass on the page.
     enablePreview: true,
-    previewPasscode: '3010', // DDMM (30 Oct)
+    previewPasscode: '3012', // DDMM (30 Dec)
 
     // Two MP3 files in the music/ folder (keep these exact names when adding your songs)
     tracks: [
@@ -43,9 +43,9 @@
      ------------------------------------------------------------------------ */
   const TRANSLATIONS = {
     en: {
-      'page.title': 'Happy Birthday, Vikash — 30 October',
+      'page.title': 'Happy Birthday, Vikash — 30 December',
       'brand.name': 'Vikash',
-      'brand.date': '30 October',
+      'brand.date': '30 December',
       'nav.memories': 'Memories',
       'nav.wishes': 'Wishes',
       'nav.letter': 'Letter',
@@ -54,25 +54,25 @@
 
       'lock.eyebrow': 'Sealed Birthday Surprise',
       'lock.title': 'Opening Soon for Vikash',
-      'lock.subtitle': 'This private celebration unlocks automatically at midnight on 30 October (12:00 AM IST).',
+      'lock.subtitle': 'This private celebration unlocks automatically at midnight on 30 December (12:00 AM IST).',
       'lock.days': 'Days',
       'lock.hours': 'Hours',
       'lock.minutes': 'Minutes',
       'lock.seconds': 'Seconds',
-      'lock.target': 'Unlocks on 30 October {year} • 12:00 AM IST',
+      'lock.target': 'Unlocks on 30 December {year} • 12:00 AM IST',
       'lock.previewTrigger': 'Owner Preview Passcode',
 
       'modal.eyebrow': 'Owner Access',
-      'modal.title': 'Preview Before 30 October',
+      'modal.title': 'Preview Before 30 December',
       'modal.desc': 'Enter the 4-digit passcode to inspect the full birthday experience right now.',
       'modal.unlockBtn': 'Unlock Preview',
       'modal.error': 'Incorrect passcode. Please try again.',
       'modal.hint': 'Tip: Default passcode is the birthday date (DDMM).',
 
-      'preview.banner': 'Preview Mode — Public visitors stay locked until 30 October, 12:00 AM IST.',
+      'preview.banner': 'Preview Mode — Public visitors stay locked until 30 December, 12:00 AM IST.',
       'preview.relock': 'Return to Lock Screen',
 
-      'hero.eyebrow': 'Celebrating True Brotherhood • 30 October',
+      'hero.eyebrow': 'Celebrating True Brotherhood • 30 December',
       'hero.title': 'Happy Birthday, Vikash',
       'hero.lead': 'Life is brighter, louder, and far more unforgettable with a best friend like you. Here is to your dreams, your laughter, and every milestone waiting ahead.',
       'hero.ctaPrimary': 'Explore Memories',
@@ -110,7 +110,7 @@
       'letter.eyebrow': 'Personal Note',
       'letter.title': 'Dear Vikash,',
       'letter.p1': 'Happy Birthday, bro. Some people enter your life and quietly make everything better simply by being themselves—you have always been that person for me. Thank you for the honesty, the endless jokes, and the kind of loyalty that never fades when times get tough.',
-      'letter.p2': 'On this 30th of October, my wish is simple: never dim your spark. Keep chasing the dreams you talk about late at night, keep smiling the way you do in every photo, and remember that no matter how far life takes us, I am always cheering loudest in your corner.',
+      'letter.p2': 'On this 30th of December, my wish is simple: never dim your spark. Keep chasing the dreams you talk about late at night, keep smiling the way you do in every photo, and remember that no matter how far life takes us, I am always cheering loudest in your corner.',
       'letter.p3': 'May God fulfill every wish in your heart, protect your peace, and fill this new year with victories worth celebrating together.',
       'letter.signoff': 'With brotherhood & gratitude,',
       'letter.author': 'Your Best Friend, Always',
@@ -134,13 +134,13 @@
       'music.paused': 'Paused',
       'music.missing': 'Add MP3',
 
-      'footer.text': 'Crafted for Vikash • 30 October • Always stay happy & blessed.'
+      'footer.text': 'Crafted for Vikash • 30 December • Always stay happy & blessed.'
     },
 
     hi: {
-      'page.title': 'जन्मदिन मुबारक हो, विकास — 30 अक्टूबर',
+      'page.title': 'जन्मदिन मुबारक हो, विकास — 30 दिसंबर',
       'brand.name': 'विकास',
-      'brand.date': '30 अक्टूबर',
+      'brand.date': '30 दिसंबर',
       'nav.memories': 'यादें',
       'nav.wishes': 'दुआएं',
       'nav.letter': 'संदेश',
@@ -149,25 +149,25 @@
 
       'lock.eyebrow': 'खास जन्मदिन सरप्राइज',
       'lock.title': 'विकास के लिए जल्द खुल रहा है',
-      'lock.subtitle': 'यह प्राइवेट बर्थडे वेबसाइट 30 अक्टूबर को रात ठीक 12:00 बजे (IST) अपने आप खुल जाएगी।',
+      'lock.subtitle': 'यह प्राइवेट बर्थडे वेबसाइट 30 दिसंबर को रात ठीक 12:00 बजे (IST) अपने आप खुल जाएगी।',
       'lock.days': 'दिन',
       'lock.hours': 'घंटे',
       'lock.minutes': 'मिनट',
       'lock.seconds': 'सेकंड',
-      'lock.target': 'खुलने का समय: 30 अक्टूबर {year} • रात 12:00 बजे IST',
+      'lock.target': 'खुलने का समय: 30 दिसंबर {year} • रात 12:00 बजे IST',
       'lock.previewTrigger': 'ओनर प्रीव्यू पासकोड',
 
       'modal.eyebrow': 'ओनर एक्सेस',
-      'modal.title': '30 अक्टूबर से पहले देखें',
+      'modal.title': '30 दिसंबर से पहले देखें',
       'modal.desc': 'पूरी बर्थडे वेबसाइट अभी देखने के लिए 4 अंकों का पासकोड डालें।',
       'modal.unlockBtn': 'प्रीव्यू खोलें',
       'modal.error': 'पासकोड गलत है। कृपया दोबारा कोशिश करें।',
       'modal.hint': 'संकेत: डिफ़ॉल्ट पासकोड जन्मदिन की तारीख (DDMM) है।',
 
-      'preview.banner': 'प्रीव्यू मोड — बाकी सभी के लिए यह पेज 30 अक्टूबर रात 12:00 बजे तक लॉक रहेगा।',
+      'preview.banner': 'प्रीव्यू मोड — बाकी सभी के लिए यह पेज 30 दिसंबर रात 12:00 बजे तक लॉक रहेगा।',
       'preview.relock': 'लॉक स्क्रीन पर वापस जाएं',
 
-      'hero.eyebrow': 'सच्ची दोस्ती का जश्न • 30 अक्टूबर',
+      'hero.eyebrow': 'सच्ची दोस्ती का जश्न • 30 दिसंबर',
       'hero.title': 'जन्मदिन मुबारक हो, विकास',
       'hero.lead': 'तुम्हारे जैसे सच्चे दोस्त के साथ ज़िंदगी और भी खूबसूरत और यादगार बन जाती है। यह दिन तुम्हारे सपनों, हंसी और आने वाली हर बड़ी कामयाबी के नाम है।',
       'hero.ctaPrimary': 'यादें देखें',
@@ -205,7 +205,7 @@
       'letter.eyebrow': 'दिल से एक संदेश',
       'letter.title': 'प्रिय विकास,',
       'letter.p1': 'जन्मदिन मुबारक हो, भाई। ज़िंदगी में कुछ लोग ऐसे आते हैं जो बस अपने होने से ही सब कुछ बेहतर बना देते हैं—मेरे लिए तुम हमेशा वैसे ही रहे हो। तुम्हारी सच्चाई, बेहिसाब हंसी-मज़ाक और हर मुश्किल वक्त में साथ निभाने वाली दोस्ती के लिए दिल से शुक्रिया।',
-      'letter.p2': 'इस 30 अक्टूबर को मेरी बस यही दुआ है कि तुम्हारे अंदर की यह चमक कभी कम न हो। जिन सपनों की बात तुम रातों में करते हो, उन सबको हकीकत में बदलो और याद रखो—ज़िंदगी हमें कहीं भी ले जाए, तुम्हारी हर कामयाबी पर सबसे ज़ोर से तालियां मैं ही बजाऊंगा।',
+      'letter.p2': 'इस 30 दिसंबर को मेरी बस यही दुआ है कि तुम्हारे अंदर की यह चमक कभी कम न हो। जिन सपनों की बात तुम रातों में करते हो, उन सबको हकीकत में बदलो और याद रखो—ज़िंदगी हमें कहीं भी ले जाए, तुम्हारी हर कामयाबी पर सबसे ज़ोर से तालियां मैं ही बजाऊंगा।',
       'letter.p3': 'भगवान तुम्हारे दिल की हर मुराद पूरी करे, तुम्हारे सुकून की रक्षा करे और आने वाले इस नए साल को ऐसी जीतों से भर दे जिनका जश्न हम साथ मिलकर मनाएं।',
       'letter.signoff': 'दोस्ती और भाईचारे के साथ,',
       'letter.author': 'तुम्हारा सबसे अच्छा दोस्त, हमेशा',
@@ -229,7 +229,7 @@
       'music.paused': 'रुका हुआ',
       'music.missing': 'MP3 डालें',
 
-      'footer.text': 'विकास के लिए दिल से बनाया गया • 30 अक्टूबर • हमेशा खुश और आबाद रहो।'
+      'footer.text': 'विकास के लिए दिल से बनाया गया • 30 दिसंबर • हमेशा खुश और आबाद रहो।'
     }
   };
 
@@ -304,7 +304,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     TARGET DATE CALCULATION (30 OCTOBER, 12:00 AM IST)
+     TARGET DATE CALCULATION (30 DECEMBER, 12:00 AM IST)
      ------------------------------------------------------------------------ */
   function getNextUnlockDate() {
     const now = new Date();
@@ -312,11 +312,11 @@
     const mm = String(CONFIG.unlockMonth).padStart(2, '0');
     const dd = String(CONFIG.unlockDay).padStart(2, '0');
 
-    // Check if today is currently inside the birthday window (30 Oct IST)
+    // Check if today is currently inside the birthday window (30 Dec IST)
     const thisYearTarget = new Date(`${yearNow}-${mm}-${dd}T00:00:00${CONFIG.unlockOffset}`);
     const endOfBirthday = new Date(thisYearTarget.getTime() + 24 * 60 * 60 * 1000);
 
-    // Keep unlocked for the whole day of 30 October!
+    // Keep unlocked for the whole day of 30 December!
     if (now >= thisYearTarget && now < endOfBirthday) {
       return { date: thisYearTarget, year: yearNow, isToday: true };
     }
@@ -325,7 +325,7 @@
       return { date: thisYearTarget, year: yearNow, isToday: false };
     }
 
-    // Otherwise lock until next year's 30 October at 12:00 AM IST
+    // Otherwise lock until next year's 30 December at 12:00 AM IST
     const nextYear = yearNow + 1;
     return {
       date: new Date(`${nextYear}-${mm}-${dd}T00:00:00${CONFIG.unlockOffset}`),
