@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Vikash — 30 October</title>
+  <meta name="description" content="A private birthday celebration and countdown website crafted for Vikash, unlocking on 30 October at 12:00 AM IST." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4af6a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%230c0908'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain & candlelight glow layers -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Shared Top Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="brand" id="brand-link" aria-label="Vikash Birthday">
+      <span class="brand-monogram">V</span>
+      <span class="brand-meta">
+        <span class="brand-name" data-i18n="brand.name">Vikash</span>
+        <span class="brand-date" data-i18n="brand.date">30 October</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Page sections">
+      <a href="#memories" data-i18n="nav.memories">Memories</a>
+      <a href="#wishes" data-i18n="nav.wishes">Wishes</a>
+      <a href="#letter" data-i18n="nav.letter">Letter</a>
+      <a href="#cake" data-i18n="nav.cake">Cake</a>
+      <a href="#soundtrack" data-i18n="nav.music">Music</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <!-- Language Translation Toggle (English <-> Hindi) -->
+      <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" id="btn-lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="btn-lang-hi" data-lang="hi" aria-pressed="false">हिंदी</button>
+        <span class="lang-slider" aria-hidden="true"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       LOCK SCREEN (Active until 30 October, 12:00 AM IST)
+       ========================================================= -->
+  <section id="lock-screen" class="lock-screen" aria-live="polite">
+    <div class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="11" y="21" width="26" height="20" rx="4" stroke="currentColor" stroke-width="1.6" />
+          <path d="M16 21V15.5C16 10.8056 19.5817 7 24 7C28.4183 7 32 10.8056 32 15.5V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="24" cy="30" r="2.2" fill="currentColor" />
+          <path d="M24 32.2V35.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="eyebrow" data-i18n="lock.eyebrow">Sealed Birthday Surprise</p>
+      <h1 class="lock-title" data-i18n="lock.title">Opening Soon for Vikash</h1>
+      <p class="lock-subtitle" data-i18n="lock.subtitle">
+        This private celebration unlocks automatically at midnight on 30 October (12:00 AM IST).
+      </p>
+
+      <!-- Live Countdown Grid -->
+      <div class="countdown" id="countdown" role="timer" aria-label="Countdown to 30 October midnight">
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-days">000</span>
+          <span class="countdown-label" data-i18n="lock.days">Days</span>
+        </div>
+        <span class="countdown-sep" aria-hidden="true">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-hours">00</span>
+          <span class="countdown-label" data-i18n="lock.hours">Hours</span>
+        </div>
+        <span class="countdown-sep" aria-hidden="true">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-minutes">00</span>
+          <span class="countdown-label" data-i18n="lock.minutes">Minutes</span>
+        </div>
+        <span class="countdown-sep" aria-hidden="true">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="cd-seconds">00</span>
+          <span class="countdown-label" data-i18n="lock.seconds">Seconds</span>
+        </div>
+      </div>
+
+      <div class="lock-meta">
+        <span class="lock-target-text" id="lock-target-text" data-i18n="lock.target">Unlocks on 30 October • 12:00 AM IST</span>
+      </div>
+
+      <div class="lock-footer-actions">
+        <button type="button" class="link-subtle" id="open-preview-modal-btn" data-i18n="lock.previewTrigger">
+          Owner Preview Passcode
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passcode Modal for Owner Preview -->
+  <div id="preview-modal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+      <button type="button" class="modal-close" id="close-preview-modal-btn" aria-label="Close">&times;</button>
+      <p class="eyebrow" data-i18n="modal.eyebrow">Owner Access</p>
+      <h2 id="preview-modal-title" class="modal-title" data-i18n="modal.title">Preview Before 30 October</h2>
+      <p class="modal-desc" data-i18n="modal.desc">Enter the 4-digit passcode to inspect the full birthday experience right now.</p>
+      <form id="preview-form" class="modal-form" autocomplete="off">
+        <input
+          type="password"
+          id="preview-passcode-input"
+          class="modal-input"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="••••"
+          aria-label="Passcode"
+          required
+        />
+        <button type="submit" class="btn btn-primary" data-i18n="modal.unlockBtn">Unlock Preview</button>
+      </form>
+      <p id="preview-error" class="modal-error" role="alert" hidden data-i18n="modal.error">Incorrect passcode. Please try again.</p>
+      <p class="modal-hint" data-i18n="modal.hint">Tip: Default passcode is the birthday date (DDMM).</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY EXPERIENCE (Revealed on 30 Oct 12:00 AM IST)
+       ========================================================= -->
+  <main id="birthday-content" class="birthday-content" hidden>
+    <!-- Preview Mode Notice Bar (Shown only when unlocked via preview passcode/URL) -->
+    <div id="preview-banner" class="preview-banner" hidden>
+      <span data-i18n="preview.banner">Preview Mode — Public visitors stay locked until 30 October, 12:00 AM IST.</span>
+      <button type="button" class="preview-banner-btn" id="relock-btn" data-i18n="preview.relock">Return to Lock Screen</button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section">
+      <div class="hero-copy reveal">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Celebrating True Brotherhood • 30 October</p>
+        <h1 class="hero-title" data-i18n="hero.title">Happy Birthday, Vikash</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Life is brighter, louder, and far more unforgettable with a best friend like you. Here is to your dreams, your laughter, and every milestone waiting ahead.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#memories" class="btn btn-primary" data-i18n="hero.ctaPrimary">Explore Memories</a>
+          <button type="button" class="btn btn-secondary" id="hero-play-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l10-6.5L8 5.5z" />
+            </svg>
+            <span data-i18n="hero.ctaSecondary">Play Birthday Song</span>
+          </button>
+        </div>
+        <div class="hero-signature">
+          <span class="signature-line" aria-hidden="true"></span>
+          <span data-i18n="hero.signature">Stay Happy • Stay Blessed • Keep Shining</span>
+        </div>
+      </div>
+
+      <div class="hero-media reveal">
+        <figure class="poster-card" id="poster-tilt-card">
+          <div class="poster-frame">
+            <img
+              src="images/poster-hero.jpg"
+              alt="Happy Birthday Vikash collage with cake, balloons, and best friends"
+              loading="eager"
+              class="lightbox-trigger"
+              data-caption-key="memories.poster.caption"
+              data-title-key="memories.poster.title"
+            />
+          </div>
+          <figcaption class="poster-caption">
+            <span class="poster-caption-tag" data-i18n="hero.cardTag">Special Edition Poster</span>
+            <span class="poster-caption-note" data-i18n="hero.cardHint">Tap photo to view full screen</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- MEMORIES GALLERY -->
+    <section id="memories" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="memories.eyebrow">Captured Moments</p>
+        <h2 class="section-title" data-i18n="memories.title">Memories Worth Keeping</h2>
+        <p class="section-subtitle" data-i18n="memories.subtitle">Every snapshot carries a story, a laugh, and a moment of brotherhood we will always remember.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="memory-card reveal">
+          <div class="memory-media">
+            <img
+              src="images/vikash-full.jpg"
+              alt="Vikash wearing a red kurta at a celebration"
+              loading="eager"
+              class="pos-top-face lightbox-trigger"
+              data-title-key="memories.m1.title"
+              data-caption-key="memories.m1.caption"
+            />
+            <span class="memory-index">01</span>
+          </div>
+          <div class="memory-body">
+            <p class="memory-meta" data-i18n="memories.m1.tag">The Birthday Star</p>
+            <h3 class="memory-title" data-i18n="memories.m1.title">Effortless Style &amp; Warmth</h3>
+            <p class="memory-text" data-i18n="memories.m1.caption">Dressed sharp under golden lights—may your confidence and grace stay just as timeless in every chapter of life.</p>
+          </div>
+        </article>
+
+        <article class="memory-card reveal">
+          <div class="memory-media">
+            <img
+              src="images/vikash-smile.jpg"
+              alt="Vikash smiling in front of a marigold floral arch"
+              loading="eager"
+              class="pos-smile lightbox-trigger"
+              data-title-key="memories.m2.title"
+              data-caption-key="memories.m2.caption"
+            />
+            <span class="memory-index">02</span>
+          </div>
+          <div class="memory-body">
+            <p class="memory-meta" data-i18n="memories.m2.tag">Pure Good Vibes</p>
+            <h3 class="memory-title" data-i18n="memories.m2.title">A Smile That Lights the Room</h3>
+            <p class="memory-text" data-i18n="memories.m2.caption">No matter how crazy the day gets, you always bring calm energy, real smiles, and unforgettable memories.</p>
+          </div>
+        </article>
+
+        <article class="memory-card reveal">
+          <div class="memory-media">
+            <img
+              src="images/best-friend.jpg"
+              alt="Your best friend mirror selfie in a white shirt"
+              loading="eager"
+              class="pos-friend lightbox-trigger"
+              data-title-key="memories.m3.title"
+              data-caption-key="memories.m3.caption"
+            />
+            <span class="memory-index">03</span>
+          </div>
+          <div class="memory-body">
+            <p class="memory-meta" data-i18n="memories.m3.tag">From Your Day One</p>
+            <h3 class="memory-title" data-i18n="memories.m3.title">Always Standing By You</h3>
+            <p class="memory-text" data-i18n="memories.m3.caption">Built this little corner of the web just to remind you—through every win and every twist, you always have a brother here.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOUR PREMIUM WISH CARDS -->
+    <section id="wishes" class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="wishes.eyebrow">Four Prayers For The Year Ahead</p>
+        <h2 class="section-title" data-i18n="wishes.title">Wishes Crafted For You</h2>
+      </div>
+
+      <div class="wishes-grid">
+        <article class="wish-card reveal">
+          <div class="wish-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
+            </svg>
+          </div>
+          <span class="wish-number">01</span>
+          <h3 class="wish-title" data-i18n="wishes.w1.title">Good Health</h3>
+          <p class="wish-desc" data-i18n="wishes.w1.desc">May you always be blessed with lasting energy, peace of mind, and the strength to enjoy every single day.</p>
+        </article>
+
+        <article class="wish-card reveal">
+          <div class="wish-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.4 5.2L20 9l-4 4 1 5.6L12 16l-5 2.6L8 13 4 9l5.6-.8L12 3z" />
+            </svg>
+          </div>
+          <span class="wish-number">02</span>
+          <h3 class="wish-title" data-i18n="wishes.w2.title">Big Success</h3>
+          <p class="wish-desc" data-i18n="wishes.w2.desc">May every goal you chase turn into proud achievement, opening doors to everything you have ever dreamed of.</p>
+        </article>
+
+        <article class="wish-card reveal">
+          <div class="wish-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          </div>
+          <span class="wish-number">03</span>
+          <h3 class="wish-title" data-i18n="wishes.w3.title">Endless Happiness</h3>
+          <p class="wish-desc" data-i18n="wishes.w3.desc">May your mornings feel lighter, your evenings full of laughter, and your heart always surrounded by genuine joy.</p>
+        </article>
+
+        <article class="wish-card reveal">
+          <div class="wish-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <span class="wish-number">04</span>
+          <h3 class="wish-title" data-i18n="wishes.w4.title">Always Blessed</h3>
+          <p class="wish-desc" data-i18n="wishes.w4.desc">May grace guide your choices, kindness surround your path, and good fortune quietly follow wherever you go.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PERSONAL LETTER CARD -->
+    <section id="letter" class="section">
+      <div class="letter-card reveal">
+        <div class="letter-header">
+          <div class="wax-seal" aria-hidden="true">30·10</div>
+          <div>
+            <p class="eyebrow" data-i18n="letter.eyebrow">Personal Note</p>
+            <h2 class="letter-heading" data-i18n="letter.title">Dear Vikash,</h2>
+          </div>
+        </div>
+
+        <div class="letter-body">
+          <p data-i18n="letter.p1">
+            Happy Birthday, bro. Some people enter your life and quietly make everything better simply by being themselves—you have always been that person for me. Thank you for the honesty, the endless jokes, and the kind of loyalty that never fades when times get tough.
+          </p>
+          <p data-i18n="letter.p2">
+            On this 30th of October, my wish is simple: never dim your spark. Keep chasing the dreams you talk about late at night, keep smiling the way you do in every photo, and remember that no matter how far life takes us, I am always cheering loudest in your corner.
+          </p>
+          <p data-i18n="letter.p3">
+            May God fulfill every wish in your heart, protect your peace, and fill this new year with victories worth celebrating together.
+          </p>
+        </div>
+
+        <div class="letter-footer">
+          <img src="images/best-friend.jpg" alt="Best friend portrait" class="letter-avatar" />
+          <div>
+            <p class="letter-signoff" data-i18n="letter.signoff">With brotherhood &amp; gratitude,</p>
+            <p class="letter-author" data-i18n="letter.author">Your Best Friend, Always</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BIRTHDAY CAKE & CONFETTI MOMENT -->
+    <section id="cake" class="section">
+      <div class="cake-card reveal">
+        <p class="eyebrow" data-i18n="cake.eyebrow">Make A Wish</p>
+        <h2 class="section-title" data-i18n="cake.title">Blow Out The Candles</h2>
+        <p class="section-subtitle" data-i18n="cake.subtitle">Close your eyes, make one heartfelt birthday wish, and tap the button below.</p>
+
+        <div class="cake-stage" id="cake-stage" role="img" aria-label="Birthday cake with three glowing candles">
+          <div class="candles-row">
+            <div class="candle">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+            </div>
+            <div class="candle candle--tall">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+            </div>
+            <div class="candle">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+            </div>
+          </div>
+          <div class="cake-tier cake-tier--top">
+            <div class="cake-icing"></div>
+          </div>
+          <div class="cake-tier cake-tier--bottom">
+            <div class="cake-icing"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="cake-controls">
+          <button type="button" class="btn btn-primary" id="blow-candles-btn" data-i18n="cake.blowBtn">
+            Make a Wish &amp; Blow Candles
+          </button>
+          <button type="button" class="btn btn-secondary" id="relight-candles-btn" hidden data-i18n="cake.relightBtn">
+            Relight Candles
+          </button>
+        </div>
+
+        <p id="wish-revealed-msg" class="wish-revealed" hidden data-i18n="cake.revealed">
+          Wish sent to the universe — Happy Birthday Vikash! Keep shining, bro.
+        </p>
+      </div>
+    </section>
+
+    <!-- DUAL MP3 SOUNDTRACK SECTION -->
+    <section id="soundtrack" class="section soundtrack-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="music.eyebrow">Birthday Soundtrack</p>
+        <h2 class="section-title" data-i18n="music.title">Two Songs Dedicated To You</h2>
+        <p class="section-subtitle" data-i18n="music.subtitle">Tap either track to play. Add your own MP3 files inside the music folder as song.mp3 and song1.mp3.</p>
+      </div>
+
+      <div class="tracks-grid reveal">
+        <button type="button" class="track-card is-selected" data-track-index="0" id="track-card-0">
+          <div class="track-vinyl" aria-hidden="true">
+            <span class="vinyl-center">01</span>
+          </div>
+          <div class="track-info">
+            <span class="track-file">music/song.mp3</span>
+            <h3 class="track-name" data-i18n="music.t1.title">Birthday Song 1</h3>
+            <p class="track-desc" data-i18n="music.t1.desc">Replace music/song.mp3 with your favorite first birthday song.</p>
+          </div>
+          <span class="track-status" data-track-status="0" data-i18n="music.tapPlay">Play</span>
+        </button>
+
+        <button type="button" class="track-card" data-track-index="1" id="track-card-1">
+          <div class="track-vinyl" aria-hidden="true">
+            <span class="vinyl-center">02</span>
+          </div>
+          <div class="track-info">
+            <span class="track-file">music/song1.mp3</span>
+            <h3 class="track-name" data-i18n="music.t2.title">Birthday Song 2</h3>
+            <p class="track-desc" data-i18n="music.t2.desc">Replace music/song1.mp3 with your favorite second song.</p>
+          </div>
+          <span class="track-status" data-track-status="1" data-i18n="music.tapPlay">Play</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-line" data-i18n="footer.text">Crafted for Vikash • 30 October • Always stay happy &amp; blessed.</p>
+    </footer>
+  </main>
+
+  <!-- STICKY MINI AUDIO PLAYER (Shown when unlocked) -->
+  <aside id="mini-player" class="mini-player" hidden aria-label="Birthday audio player">
+    <div class="mp-left">
+      <button type="button" class="mp-icon-btn" id="mp-prev-btn" aria-label="Previous song">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" /></svg>
+      </button>
+      <button type="button" class="mp-play-btn" id="mp-play-btn" aria-label="Play or pause">
+        <svg id="mp-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5L8 5.5z" /></svg>
+        <svg id="mp-pause-icon" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" /></svg>
+      </button>
+      <button type="button" class="mp-icon-btn" id="mp-next-btn" aria-label="Next song">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" /></svg>
+      </button>
+    </div>
+
+    <div class="mp-center">
+      <div class="mp-title-row">
+        <span class="mp-eq" id="mp-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="mp-track-title" id="mp-track-title" data-i18n="music.t1.title">Birthday Song 1</span>
+        <span class="mp-time" id="mp-time">0:00 / 0:00</span>
+      </div>
+      <div class="mp-progress-wrap" id="mp-progress-wrap" role="slider" tabindex="0" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="mp-progress-fill" id="mp-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="mp-right">
+      <div class="mp-switch">
+        <button type="button" class="mp-track-pill is-active" data-pill-index="0">1</button>
+        <button type="button" class="mp-track-pill" data-pill-index="1">2</button>
+      </div>
+      <button type="button" class="mp-icon-btn" id="mp-mute-btn" aria-label="Mute or unmute">
+        <svg id="mp-vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M19 5a9 9 0 0 1 0 14" />
+        </svg>
+        <svg id="mp-muted-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M22 9l-6 6M16 9l6 6" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- FULLSCREEN IMAGE LIGHTBOX -->
+  <div id="lightbox" class="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-desc"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="audio-player" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
