@@ -17,7 +17,7 @@
 | **Midnight Time-Lock** | Stays sealed behind a live `Days : Hours : Minutes : Seconds` countdown until **30 December 2026 at 12:00 AM IST**. Unlocks automatically with a gold confetti burst. |
 | **Auto-Play Random Song** | The moment the lock opens on 30 December at midnight, the website **randomly picks** either `music/song.mp3` or `music/song1.mp3` and starts playing it automatically (with seamless tap-anywhere fallback if a browser blocks unmuted autoplay). |
 | **English ↔ Hindi Toggle** | Instant `EN \| हिंदी` switch in the top header translates every heading, countdown label, wish card, letter, cake prompt, lightbox caption, and player status — saved in `localStorage`. |
-| **4 Photos in Editorial Cards** | Hero poster card with subtle 3D tilt, 3 portrait memory cards, and a fullscreen lightbox viewer with keyboard navigation (`←` `→` `Esc`). |
+| **3 Photos in Editorial Cards** | Hero birthday poster card (`poster-hero.jpg`) with subtle 3D tilt, 2 solo portrait memory cards of Vikash (`vikash-full.jpg`, `vikash-smile.jpg`), and a fullscreen lightbox viewer (`←` `→` `Esc`). Harsh is credited by name with a glowing **`H`** monogram. |
 | **Interactive Birthday Cake** | Blow out the flickering candles to trigger smoke wisps, celebratory canvas confetti, and a revealed birthday blessing. |
 | **Dual MP3 Vinyl Player** | Docked mini-player with Play/Pause, Next/Previous, Track `1` / `2` switcher, clickable seek bar, mute toggle, animated equalizer bars, and automatic track rotation. |
 | **17th Birthday Glowing Rings** | Animated counter-rotating golden orbital rings around **`17 Years`**, glowing **Harsh ↔ Vikash** duo badge with traveling light dot, and global glowing circle-ripple touch animation on every card and tap. |
@@ -35,8 +35,7 @@ Birthday-vikash/
 ├── images/
 │   ├── poster-hero.jpg
 │   ├── vikash-full.jpg
-│   ├── vikash-smile.jpg
-│   └── best-friend.jpg
+│   └── vikash-smile.jpg
 └── music/
     ├── song.mp3        # Empty placeholder — replace with your 1st MP3 song
     ├── song1.mp3       # Empty placeholder — replace with your 2nd MP3 song
