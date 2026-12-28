@@ -2,7 +2,7 @@
 
 # Happy Birthday, Vikash
 
-**A private midnight-locked birthday surprise website crafted with pure HTML, CSS & JavaScript.**
+**A birthday wish from Harsh for Vikash — midnight-locked surprise built with pure HTML, CSS & JavaScript.**
 
 `30 December 2026 • 12:00 AM IST` · `English ↔ हिंदी` · `Auto-Play Random Soundtrack` · `Responsive Premium Cards`
 
@@ -108,6 +108,6 @@ const CONFIG = {
 
 <div align="center">
 
-*Crafted with loyalty for Vikash • Stay Happy, Stay Blessed, Keep Shining.*
+*A Birthday Wish from Harsh for Vikash • Stay Happy, Stay Blessed, Keep Shining.*
 
 </div>

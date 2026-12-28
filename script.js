@@ -52,7 +52,7 @@
       'nav.cake': 'Cake',
       'nav.music': 'Music',
 
-      'lock.eyebrow': 'Sealed Birthday Surprise',
+      'lock.eyebrow': 'A Birthday Surprise from Harsh',
       'lock.title': 'Opening Soon for Vikash',
       'lock.subtitle': 'This private celebration unlocks automatically at midnight on 30 December (12:00 AM IST).',
       'lock.days': 'Days',
@@ -72,7 +72,7 @@
       'preview.banner': 'Preview Mode — Public visitors stay locked until 30 December, 12:00 AM IST.',
       'preview.relock': 'Return to Lock Screen',
 
-      'hero.eyebrow': 'Celebrating True Brotherhood • 30 December',
+      'hero.eyebrow': 'A Birthday Wish from Harsh • 30 December',
       'hero.title': 'Happy Birthday, Vikash',
       'hero.lead': 'Life is brighter, louder, and far more unforgettable with a best friend like you. Here is to your dreams, your laughter, and every milestone waiting ahead.',
       'hero.ctaPrimary': 'Explore Memories',
@@ -92,7 +92,7 @@
       'memories.m2.tag': 'Pure Good Vibes',
       'memories.m2.title': 'A Smile That Lights the Room',
       'memories.m2.caption': 'No matter how crazy the day gets, you always bring calm energy, real smiles, and unforgettable memories.',
-      'memories.m3.tag': 'From Your Day One',
+      'memories.m3.tag': 'From Harsh • Your Best Friend',
       'memories.m3.title': 'Always Standing By You',
       'memories.m3.caption': 'Built this little corner of the web just to remind you—through every win and every twist, you always have a brother here.',
 
@@ -107,20 +107,20 @@
       'wishes.w4.title': 'Always Blessed',
       'wishes.w4.desc': 'May grace guide your choices, kindness surround your path, and good fortune quietly follow wherever you go.',
 
-      'letter.eyebrow': 'Personal Note',
+      'letter.eyebrow': 'A Birthday Wish from Harsh',
       'letter.title': 'Dear Vikash,',
       'letter.p1': 'Happy Birthday, bro. Some people enter your life and quietly make everything better simply by being themselves—you have always been that person for me. Thank you for the honesty, the endless jokes, and the kind of loyalty that never fades when times get tough.',
       'letter.p2': 'On this 30th of December, my wish is simple: never dim your spark. Keep chasing the dreams you talk about late at night, keep smiling the way you do in every photo, and remember that no matter how far life takes us, I am always cheering loudest in your corner.',
       'letter.p3': 'May God fulfill every wish in your heart, protect your peace, and fill this new year with victories worth celebrating together.',
       'letter.signoff': 'With brotherhood & gratitude,',
-      'letter.author': 'Your Best Friend, Always',
+      'letter.author': 'Harsh — Your Best Friend, Always',
 
       'cake.eyebrow': 'Make A Wish',
       'cake.title': 'Blow Out The Candles',
       'cake.subtitle': 'Close your eyes, make one heartfelt birthday wish, and tap the button below.',
       'cake.blowBtn': 'Make a Wish & Blow Candles',
       'cake.relightBtn': 'Relight Candles',
-      'cake.revealed': 'Wish sent to the universe — Happy Birthday Vikash! Keep shining, bro.',
+      'cake.revealed': 'Wish sent to the universe — Happy Birthday Vikash! Best wishes from Harsh.',
 
       'music.eyebrow': 'Birthday Soundtrack',
       'music.title': 'Two Songs Dedicated To You',
@@ -135,7 +135,7 @@
       'music.missing': 'Add MP3',
       'music.autoplayHint': 'Tap or scroll anywhere to start the birthday song',
 
-      'footer.text': 'Crafted for Vikash • 30 December • Always stay happy & blessed.'
+      'footer.text': 'A Birthday Wish from Harsh • For Vikash • 30 December 2026'
     },
 
     hi: {
@@ -148,7 +148,7 @@
       'nav.cake': 'केक',
       'nav.music': 'संगीत',
 
-      'lock.eyebrow': 'खास जन्मदिन सरप्राइज',
+      'lock.eyebrow': 'हर्ष की तरफ से खास जन्मदिन सरप्राइज',
       'lock.title': 'विकास के लिए जल्द खुल रहा है',
       'lock.subtitle': 'यह प्राइवेट बर्थडे वेबसाइट 30 दिसंबर को रात ठीक 12:00 बजे (IST) अपने आप खुल जाएगी।',
       'lock.days': 'दिन',
@@ -168,7 +168,7 @@
       'preview.banner': 'प्रीव्यू मोड — बाकी सभी के लिए यह पेज 30 दिसंबर रात 12:00 बजे तक लॉक रहेगा।',
       'preview.relock': 'लॉक स्क्रीन पर वापस जाएं',
 
-      'hero.eyebrow': 'सच्ची दोस्ती का जश्न • 30 दिसंबर',
+      'hero.eyebrow': 'हर्ष की तरफ से जन्मदिन की शुभकामना • 30 दिसंबर',
       'hero.title': 'जन्मदिन मुबारक हो, विकास',
       'hero.lead': 'तुम्हारे जैसे सच्चे दोस्त के साथ ज़िंदगी और भी खूबसूरत और यादगार बन जाती है। यह दिन तुम्हारे सपनों, हंसी और आने वाली हर बड़ी कामयाबी के नाम है।',
       'hero.ctaPrimary': 'यादें देखें',
@@ -188,7 +188,7 @@
       'memories.m2.tag': 'खूबसूरत मुस्कान',
       'memories.m2.title': 'मुस्कान जो माहौल सजा दे',
       'memories.m2.caption': 'दिन कितना भी व्यस्त क्यों न हो, तुम्हारी सच्ची मुस्कान और पॉजिटिव एनर्जी हर पल को खास बना देती है।',
-      'memories.m3.tag': 'हमेशा तुम्हारे साथ',
+      'memories.m3.tag': 'हर्ष की तरफ से • तुम्हारा सबसे अच्छा दोस्त',
       'memories.m3.title': 'हर मोड़ पर तुम्हारा भाई',
       'memories.m3.caption': 'यह छोटा सा तोहफ़ा बस यह याद दिलाने के लिए है—हर जीत और हर मुश्किल में तुम्हारा यह दोस्त हमेशा साथ खड़ा है।',
 
@@ -203,20 +203,20 @@
       'wishes.w4.title': 'हमेशा आशीर्वाद',
       'wishes.w4.desc': 'ईश्वर की कृपा हमेशा तुम पर बनी रहे, सही राह मिले और हर कदम पर सौभाग्य तुम्हारा साथ दे।',
 
-      'letter.eyebrow': 'दिल से एक संदेश',
+      'letter.eyebrow': 'हर्ष की तरफ से जन्मदिन संदेश',
       'letter.title': 'प्रिय विकास,',
       'letter.p1': 'जन्मदिन मुबारक हो, भाई। ज़िंदगी में कुछ लोग ऐसे आते हैं जो बस अपने होने से ही सब कुछ बेहतर बना देते हैं—मेरे लिए तुम हमेशा वैसे ही रहे हो। तुम्हारी सच्चाई, बेहिसाब हंसी-मज़ाक और हर मुश्किल वक्त में साथ निभाने वाली दोस्ती के लिए दिल से शुक्रिया।',
       'letter.p2': 'इस 30 दिसंबर को मेरी बस यही दुआ है कि तुम्हारे अंदर की यह चमक कभी कम न हो। जिन सपनों की बात तुम रातों में करते हो, उन सबको हकीकत में बदलो और याद रखो—ज़िंदगी हमें कहीं भी ले जाए, तुम्हारी हर कामयाबी पर सबसे ज़ोर से तालियां मैं ही बजाऊंगा।',
       'letter.p3': 'भगवान तुम्हारे दिल की हर मुराद पूरी करे, तुम्हारे सुकून की रक्षा करे और आने वाले इस नए साल को ऐसी जीतों से भर दे जिनका जश्न हम साथ मिलकर मनाएं।',
       'letter.signoff': 'दोस्ती और भाईचारे के साथ,',
-      'letter.author': 'तुम्हारा सबसे अच्छा दोस्त, हमेशा',
+      'letter.author': 'हर्ष — तुम्हारा सबसे अच्छा दोस्त, हमेशा',
 
       'cake.eyebrow': 'एक विश मांगो',
       'cake.title': 'मोमबत्तियां बुझाओ',
       'cake.subtitle': 'आंखें बंद करो, दिल से एक प्यारी सी विश मांगो और नीचे दिए बटन पर टैप करो।',
       'cake.blowBtn': 'विश मांगें और मोमबत्तियां बुझाएं',
       'cake.relightBtn': 'मोमबत्तियां फिर से जलाएं',
-      'cake.revealed': 'तुम्हारी विश ऊपर पहुंच गई — जन्मदिन मुबारक हो विकास! ऐसे ही चमकते रहो, भाई।',
+      'cake.revealed': 'तुम्हारी विश ऊपर पहुंच गई — जन्मदिन मुबारक हो विकास! हर्ष की तरफ से ढेर सारी शुभकामनाएं।',
 
       'music.eyebrow': 'बर्थडे साउंडट्रैक',
       'music.title': 'तुम्हारे लिए दो खास गीत',
@@ -231,7 +231,7 @@
       'music.missing': 'MP3 डालें',
       'music.autoplayHint': 'बर्थडे गीत चलाने के लिए कहीं भी टच या स्क्रॉल करें',
 
-      'footer.text': 'विकास के लिए दिल से बनाया गया • 30 दिसंबर • हमेशा खुश और आबाद रहो।'
+      'footer.text': 'हर्ष की तरफ से जन्मदिन की शुभकामना • विकास के लिए • 30 दिसंबर 2026'
     }
   };
 
