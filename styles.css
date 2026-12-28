@@ -1692,6 +1692,34 @@ html[lang="hi"] .memory-meta {
   }
 }
 
+/* Autoplay unlock toast above mini player */
+.autoplay-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 61;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  color: #16100c;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  white-space: nowrap;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.25s var(--ease), opacity 0.25s ease;
+}
+
+.autoplay-hint:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

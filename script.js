@@ -133,6 +133,7 @@
       'music.playing': 'Playing',
       'music.paused': 'Paused',
       'music.missing': 'Add MP3',
+      'music.autoplayHint': 'Tap anywhere to start the birthday song',
 
       'footer.text': 'Crafted for Vikash • 30 December • Always stay happy & blessed.'
     },
@@ -228,6 +229,7 @@
       'music.playing': 'चल रहा है',
       'music.paused': 'रुका हुआ',
       'music.missing': 'MP3 डालें',
+      'music.autoplayHint': 'बर्थडे गीत शुरू करने के लिए कहीं भी टैप करें',
 
       'footer.text': 'विकास के लिए दिल से बनाया गया • 30 दिसंबर • हमेशा खुश और आबाद रहो।'
     }
@@ -274,6 +276,7 @@
     wishMsg: document.getElementById('wish-revealed-msg'),
 
     audio: document.getElementById('audio-player'),
+    autoplayHint: document.getElementById('autoplay-hint'),
     heroPlayBtn: document.getElementById('hero-play-btn'),
     miniPlayer: document.getElementById('mini-player'),
     mpPlayBtn: document.getElementById('mp-play-btn'),
@@ -441,8 +444,9 @@
     // Trigger reveal observer for sections
     initScrollReveal();
 
-    // Load Track 1 metadata smoothly
-    loadTrack(currentTrackIndex, false);
+    // Randomly pick between song.mp3 (0) and song1.mp3 (1) and auto-play on unlock
+    const randomIdx = pickRandomTrackIndex();
+    loadTrack(randomIdx, true);
 
     if (celebrate) {
       setTimeout(() => launchConfetti(140), 220);
@@ -454,6 +458,7 @@
   function relockWebsite() {
     isUnlocked = false;
     isPreviewMode = false;
+    clearAutoplayFallback();
     els.audio.pause();
     updateTrackUI();
 
@@ -654,6 +659,51 @@
      DUAL MP3 AUDIO PLAYER (music/song.mp3 & music/song1.mp3)
      ------------------------------------------------------------------------ */
   let audioHasError = false;
+  let pendingAutoplay = false;
+
+  function pickRandomTrackIndex() {
+    if (CONFIG.tracks.length <= 1) return 0;
+    return Math.floor(Math.random() * CONFIG.tracks.length);
+  }
+
+  function showAutoplayHint() {
+    pendingAutoplay = true;
+    if (els.autoplayHint && !audioHasError && isUnlocked) {
+      els.autoplayHint.hidden = false;
+    }
+  }
+
+  function clearAutoplayFallback() {
+    pendingAutoplay = false;
+    if (els.autoplayHint) {
+      els.autoplayHint.hidden = true;
+    }
+  }
+
+  function retryAutoplayOnGesture() {
+    if (!pendingAutoplay || !isUnlocked || audioHasError) return;
+    if (!els.audio.paused) {
+      clearAutoplayFallback();
+      return;
+    }
+    els.audio.play().then(() => {
+      clearAutoplayFallback();
+      updateTrackUI();
+    }).catch(() => {
+      // Keep quiet if placeholder MP3 is empty
+      if (audioHasError) clearAutoplayFallback();
+    });
+  }
+
+  document.addEventListener('pointerdown', retryAutoplayOnGesture, { passive: true });
+  document.addEventListener('keydown', retryAutoplayOnGesture, { passive: true });
+
+  if (els.autoplayHint) {
+    els.autoplayHint.addEventListener('click', (e) => {
+      e.stopPropagation();
+      retryAutoplayOnGesture();
+    });
+  }
 
   function formatTime(sec) {
     if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -676,10 +726,19 @@
     updateTrackUI();
 
     if (autoplay) {
-      els.audio.play().catch(() => {
-        // Placeholder file may be empty or autoplay blocked until user uploads MP3
-        updateTrackUI();
-      });
+      const playPromise = els.audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          clearAutoplayFallback();
+          updateTrackUI();
+        }).catch(() => {
+          // Only show tap-to-play hint if the file isn't broken/empty
+          if (!audioHasError) {
+            showAutoplayHint();
+          }
+          updateTrackUI();
+        });
+      }
     }
   }
 
@@ -771,11 +830,13 @@
 
   els.audio.addEventListener('play', () => {
     audioHasError = false;
+    clearAutoplayFallback();
     updateTrackUI();
   });
   els.audio.addEventListener('pause', updateTrackUI);
   els.audio.addEventListener('error', () => {
     audioHasError = true;
+    clearAutoplayFallback();
     els.mpTime.textContent = t('music.missing');
     updateTrackUI();
   });

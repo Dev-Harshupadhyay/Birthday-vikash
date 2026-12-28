@@ -1,12 +1,25 @@
-# Vikash Birthday Website (30 December 2026 • 12:00 AM IST)
+<div align="center">
 
-A private-feel, responsive birthday wish website crafted with **HTML, CSS, and JavaScript** featuring:
+# Happy Birthday, Vikash
 
-- **Midnight Time-Lock (30 December 2026, 12:00 AM IST)** with live Days / Hours / Minutes / Seconds countdown and automatic unlock + gold confetti reveal.
-- **English ↔ Hindi (`EN | हिंदी`) Translation Button** that instantly switches every section, wish, letter, countdown label, lightbox caption, and player label (saved in `localStorage`).
-- **4 Uploaded Photos in Premium Cards** with smooth hover animations and fullscreen lightbox viewer.
-- **Dual MP3 Audio Player** (`music/song.mp3` & `music/song1.mp3`) with Play/Pause, Next/Prev, Track 1/2 quick switcher, seek bar, mute toggle, and auto-advance.
-- **Interactive Birthday Cake** where blowing out the candles triggers smoke wisps, celebratory gold/crimson confetti, and a hidden blessing message.
+**A private midnight-locked birthday surprise website crafted with pure HTML, CSS & JavaScript.**
+
+`30 December 2026 • 12:00 AM IST` · `English ↔ हिंदी` · `Auto-Play Random Soundtrack` · `Responsive Premium Cards`
+
+</div>
+
+---
+
+## Highlights
+
+| Feature | Details |
+| :--- | :--- |
+| **Midnight Time-Lock** | Stays sealed behind a live `Days : Hours : Minutes : Seconds` countdown until **30 December 2026 at 12:00 AM IST**. Unlocks automatically with a gold confetti burst. |
+| **Auto-Play Random Song** | The moment the lock opens on 30 December at midnight, the website **randomly picks** either `music/song.mp3` or `music/song1.mp3` and starts playing it automatically (with seamless tap-anywhere fallback if a browser blocks unmuted autoplay). |
+| **English ↔ Hindi Toggle** | Instant `EN \| हिंदी` switch in the top header translates every heading, countdown label, wish card, letter, cake prompt, lightbox caption, and player status — saved in `localStorage`. |
+| **4 Photos in Editorial Cards** | Hero poster card with subtle 3D tilt, 3 portrait memory cards, and a fullscreen lightbox viewer with keyboard navigation (`←` `→` `Esc`). |
+| **Interactive Birthday Cake** | Blow out the flickering candles to trigger smoke wisps, celebratory canvas confetti, and a revealed birthday blessing. |
+| **Dual MP3 Vinyl Player** | Docked mini-player with Play/Pause, Next/Previous, Track `1` / `2` switcher, clickable seek bar, mute toggle, animated equalizer bars, and automatic track rotation. |
 
 ---
 
@@ -14,40 +27,87 @@ A private-feel, responsive birthday wish website crafted with **HTML, CSS, and J
 
 ```text
 Birthday-vikash/
-├── index.html
-├── styles.css
-├── script.js
+├── index.html          # Semantic layout, lock screen, modal, gallery, cake, player, lightbox
+├── styles.css          # Warm espresso-obsidian & champagne-gold design system
+├── script.js           # Countdown lock, random midnight autoplay, EN/HI i18n, confetti, player
 ├── images/
 │   ├── poster-hero.jpg
 │   ├── vikash-full.jpg
 │   ├── vikash-smile.jpg
 │   └── best-friend.jpg
 └── music/
-    ├── song.mp3        ← Replace with your 1st MP3 song
-    ├── song1.mp3       ← Replace with your 2nd MP3 song
+    ├── song.mp3        # Empty placeholder — replace with your 1st MP3 song
+    ├── song1.mp3       # Empty placeholder — replace with your 2nd MP3 song
     └── README.md
 ```
 
 ---
 
-## Adding Your 2 Songs
+## Adding Your 2 Songs (`song.mp3` & `song1.mp3`)
 
-Replace the empty placeholder files inside `music/` with your favorite MP3s using these exact filenames:
-- `music/song.mp3`
-- `music/song1.mp3`
+Both files inside `music/` are intentionally kept as empty placeholders so you can upload your own favorite tracks:
+
+1. Rename your 1st MP3 song to **`song.mp3`** and replace `music/song.mp3`.
+2. Rename your 2nd MP3 song to **`song1.mp3`** and replace `music/song1.mp3`.
+3. On unlock (30 December 2026, 12:00 AM IST), the player **randomly selects Song 1 or Song 2** and begins playback automatically. When it ends, the other track plays next.
+
+> **Tip:** To customize the displayed song titles (English & Hindi), edit `'music.t1.title'` and `'music.t2.title'` inside `script.js`.
 
 ---
 
-## Preview Before 30 December (Owner Only)
+## Owner Preview (Before 30 December)
 
-Public visitors see the locked countdown screen until **30 December 2026 at 12:00 AM IST**.  
-To preview the full website right now:
+Public visitors see the sealed countdown until **30 December 2026 • 12:00 AM IST**.  
+To inspect the full birthday experience right now:
 
-1. Click **"Owner Preview Passcode"** at the bottom of the lock card and enter **`3012`** (default: `DDMM` of 30 December), **OR**
-2. Open `index.html?preview=true`.
+- Click **"Owner Preview Passcode"** at the bottom of the lock card and enter **`3012`** (DDMM of 30 December), **or**
+- Open the site with `?preview=true`.
 
-To disable the preview bypass completely before sharing, open `script.js` and change:
+To lock out preview access before sharing the final link, set this flag in `script.js`:
 
 ```js
 enablePreview: false,
 ```
+
+---
+
+## Customizing Date or Passcode
+
+All key settings live at the top of `script.js` inside `CONFIG`:
+
+```js
+const CONFIG = {
+  unlockMonth: 12,        // December
+  unlockDay: 30,          // 30th
+  unlockOffset: '+05:30', // IST
+  enablePreview: true,
+  previewPasscode: '3012'
+};
+```
+
+---
+
+## Deploying Live (GitHub Pages)
+
+1. Open repository **Settings → Pages**.
+2. Under **Source**, choose **Deploy from a branch**.
+3. Select **`main`** branch and **`/ (root)`** folder, then click **Save**.
+4. Share the live link before midnight — it stays locked until **30 December 2026, 12:00 AM IST** and opens automatically with confetti and music.
+
+---
+
+## Quick Hinglish Setup Summary
+
+- `music/song.mp3` aur `music/song1.mp3` mein apne 2 MP3 gaane exact isi naam se daal dena.
+- **30 December 2026 raat 12 baje (IST)** site apne aap khulegi aur dono songs mein se koi ek **randomly auto-play** hoga.
+- Agar browser sound block kare to screen par golden button dikhega — kahin bhi ek tap karte hi song turant start ho jayega.
+- Top-right **`EN | हिंदी`** button se poori site English aur Hindi mein switch hoti hai.
+- Preview dekhne ke liye passcode **`3012`** use karo.
+
+---
+
+<div align="center">
+
+*Crafted with loyalty for Vikash • Stay Happy, Stay Blessed, Keep Shining.*
+
+</div>
