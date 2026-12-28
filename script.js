@@ -124,16 +124,16 @@
 
       'music.eyebrow': 'Birthday Soundtrack',
       'music.title': 'Two Songs Dedicated To You',
-      'music.subtitle': 'Tap either track to play. Add your own MP3 files inside the music folder as song.mp3 and song1.mp3.',
-      'music.t1.title': 'Birthday Song 1',
-      'music.t1.desc': 'Replace music/song.mp3 with your favorite first birthday song.',
-      'music.t2.title': 'Birthday Song 2',
-      'music.t2.desc': 'Replace music/song1.mp3 with your favorite second song.',
+      'music.subtitle': 'Plays a random track automatically on unlock — tap or scroll anywhere to start.',
+      'music.t1.title': 'Birthday Special Track 1',
+      'music.t1.desc': 'Pujya Rajan Jee • Special celebration track.',
+      'music.t2.title': 'Dhan - Dhan Bhaag Lalanwa',
+      'music.t2.desc': 'Bhojpuri Classic • Celebration soundtrack.',
       'music.tapPlay': 'Play',
       'music.playing': 'Playing',
       'music.paused': 'Paused',
       'music.missing': 'Add MP3',
-      'music.autoplayHint': 'Tap anywhere to start the birthday song',
+      'music.autoplayHint': 'Tap or scroll anywhere to start the birthday song',
 
       'footer.text': 'Crafted for Vikash • 30 December • Always stay happy & blessed.'
     },
@@ -220,16 +220,16 @@
 
       'music.eyebrow': 'बर्थडे साउंडट्रैक',
       'music.title': 'तुम्हारे लिए दो खास गीत',
-      'music.subtitle': 'चलाने के लिए किसी भी ट्रैक पर टैप करें। music फ़ोल्डर में song.mp3 और song1.mp3 नाम से अपने पसंदीदा गीत डालें।',
-      'music.t1.title': 'बर्थडे गीत 1',
-      'music.t1.desc': 'अपना पहला पसंदीदा गीत music/song.mp3 में डालें।',
-      'music.t2.title': 'बर्थडे गीत 2',
-      'music.t2.desc': 'अपना दूसरा पसंदीदा गीत music/song1.mp3 में डालें।',
+      'music.subtitle': 'लॉक खुलते ही दोनों में से एक गीत अपने आप चलेगा — शुरू करने के लिए कहीं भी टच या स्क्रॉल करें।',
+      'music.t1.title': 'खास जन्मदिन गीत 1',
+      'music.t1.desc': 'पूज्य राजन जी • स्पेशल बर्थडे ऑडियो।',
+      'music.t2.title': 'धन - धन भाग ललनवा',
+      'music.t2.desc': 'भोजपुरी क्लासिक • सेलिब्रेशन गीत।',
       'music.tapPlay': 'चलाएं',
       'music.playing': 'चल रहा है',
       'music.paused': 'रुका हुआ',
       'music.missing': 'MP3 डालें',
-      'music.autoplayHint': 'बर्थडे गीत शुरू करने के लिए कहीं भी टैप करें',
+      'music.autoplayHint': 'बर्थडे गीत चलाने के लिए कहीं भी टच या स्क्रॉल करें',
 
       'footer.text': 'विकास के लिए दिल से बनाया गया • 30 दिसंबर • हमेशा खुश और आबाद रहो।'
     }
@@ -445,6 +445,9 @@
     initScrollReveal();
 
     // Randomly pick between song.mp3 (0) and song1.mp3 (1) and auto-play on unlock
+    userManuallyPaused = false;
+    pendingAutoplay = true;
+    attachGestureListeners();
     const randomIdx = pickRandomTrackIndex();
     loadTrack(randomIdx, true);
 
@@ -458,6 +461,7 @@
   function relockWebsite() {
     isUnlocked = false;
     isPreviewMode = false;
+    userManuallyPaused = false;
     clearAutoplayFallback();
     els.audio.pause();
     updateTrackUI();
@@ -660,47 +664,79 @@
      ------------------------------------------------------------------------ */
   let audioHasError = false;
   let pendingAutoplay = false;
+  let userManuallyPaused = false;
+  let gestureListenersAttached = false;
+
+  const AUTOPLAY_EVENTS = ['pointerdown', 'click', 'touchstart', 'touchend', 'touchmove', 'scroll', 'wheel', 'keydown'];
 
   function pickRandomTrackIndex() {
     if (CONFIG.tracks.length <= 1) return 0;
     return Math.floor(Math.random() * CONFIG.tracks.length);
   }
 
+  function attachGestureListeners() {
+    if (gestureListenersAttached) return;
+    gestureListenersAttached = true;
+    AUTOPLAY_EVENTS.forEach((evt) => {
+      window.addEventListener(evt, retryAutoplayOnGesture, { passive: true, capture: true });
+    });
+  }
+
+  function detachGestureListeners() {
+    if (!gestureListenersAttached) return;
+    gestureListenersAttached = false;
+    AUTOPLAY_EVENTS.forEach((evt) => {
+      window.removeEventListener(evt, retryAutoplayOnGesture, { capture: true });
+    });
+  }
+
   function showAutoplayHint() {
+    if (userManuallyPaused || audioHasError || !isUnlocked) return;
     pendingAutoplay = true;
-    if (els.autoplayHint && !audioHasError && isUnlocked) {
+    attachGestureListeners();
+    if (els.autoplayHint) {
       els.autoplayHint.hidden = false;
     }
   }
 
   function clearAutoplayFallback() {
     pendingAutoplay = false;
+    detachGestureListeners();
     if (els.autoplayHint) {
       els.autoplayHint.hidden = true;
     }
   }
 
-  function retryAutoplayOnGesture() {
-    if (!pendingAutoplay || !isUnlocked || audioHasError) return;
+  function retryAutoplayOnGesture(e) {
+    if (!isUnlocked || userManuallyPaused || audioHasError) return;
+    // Ignore clicks on explicit pause/mute controls so they behave normally
+    if (e && e.target && e.target.closest && e.target.closest('#mp-play-btn, #mp-mute-btn, .track-card')) {
+      return;
+    }
     if (!els.audio.paused) {
       clearAutoplayFallback();
       return;
     }
-    els.audio.play().then(() => {
-      clearAutoplayFallback();
-      updateTrackUI();
-    }).catch(() => {
-      // Keep quiet if placeholder MP3 is empty
-      if (audioHasError) clearAutoplayFallback();
-    });
+    if (!els.audio.getAttribute('src')) {
+      loadTrack(currentTrackIndex, true);
+      return;
+    }
+    const p = els.audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        clearAutoplayFallback();
+        updateTrackUI();
+      }).catch(() => {
+        // Browser may reject scroll/touchmove; keep listeners armed for next tap/touchend/click
+        if (audioHasError) clearAutoplayFallback();
+      });
+    }
   }
-
-  document.addEventListener('pointerdown', retryAutoplayOnGesture, { passive: true });
-  document.addEventListener('keydown', retryAutoplayOnGesture, { passive: true });
 
   if (els.autoplayHint) {
     els.autoplayHint.addEventListener('click', (e) => {
       e.stopPropagation();
+      userManuallyPaused = false;
       retryAutoplayOnGesture();
     });
   }
@@ -749,11 +785,17 @@
     }
 
     if (els.audio.paused) {
+      userManuallyPaused = false;
       els.audio.play().catch(() => {
-        audioHasError = true;
-        updateTrackUI();
+        if (audioHasError) {
+          updateTrackUI();
+        } else {
+          showAutoplayHint();
+        }
       });
     } else {
+      userManuallyPaused = true;
+      clearAutoplayFallback();
       els.audio.pause();
     }
   }
@@ -789,19 +831,23 @@
 
   els.mpPlayBtn.addEventListener('click', togglePlayPause);
   els.heroPlayBtn.addEventListener('click', () => {
-    loadTrack(0, true);
+    userManuallyPaused = false;
+    loadTrack(pickRandomTrackIndex(), true);
     document.getElementById('soundtrack').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  els.mpPrevBtn.addEventListener('click', () => loadTrack(currentTrackIndex - 1, true));
-  els.mpNextBtn.addEventListener('click', () => loadTrack(currentTrackIndex + 1, true));
+  els.mpPrevBtn.addEventListener('click', () => { userManuallyPaused = false; loadTrack(currentTrackIndex - 1, true); });
+  els.mpNextBtn.addEventListener('click', () => { userManuallyPaused = false; loadTrack(currentTrackIndex + 1, true); });
 
   els.trackCards.forEach((card) => {
     card.addEventListener('click', () => {
       const idx = Number(card.dataset.trackIndex);
       if (idx === currentTrackIndex && !els.audio.paused) {
+        userManuallyPaused = true;
+        clearAutoplayFallback();
         els.audio.pause();
       } else {
+        userManuallyPaused = false;
         loadTrack(idx, true);
       }
     });
@@ -810,6 +856,7 @@
   els.trackPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const idx = Number(pill.dataset.pillIndex);
+      userManuallyPaused = false;
       loadTrack(idx, true);
     });
   });

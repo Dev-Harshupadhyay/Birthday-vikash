@@ -1,10 +1,8 @@
 # Music Folder (`song.mp3` & `song1.mp3`)
 
-Placeholder empty files are kept here with exact names as requested:
+Both real 320 kbps stereo MP3 tracks are restored and active:
 
-1. `song.mp3` — Replace with your first birthday song MP3.
-2. `song1.mp3` — Replace with your second birthday song MP3.
+1. `song.mp3` — Pujya Rajan Jee special track (~59 sec, 2.3 MB)
+2. `song1.mp3` — *Dhan - Dhan Bhaag Lalanwa* (Bhojpuri Classic, ~5 min 49 sec, 13.9 MB)
 
-### Apne Songs Kaise Dale:
-- Is `music/` folder mein apne 2 MP3 songs ko exact **`song.mp3`** aur **`song1.mp3`** naam se replace kar dein.
-- Agar song title badalna ho to `script.js` mein `'music.t1.title'` aur `'music.t2.title'` edit kar sakte hain.
+> **Important GitHub Tip:** Never use GitHub's web editor **Rename** button on binary `.mp3` files — it can overwrite them with empty text files. Rename them on your phone/PC first, then upload them!

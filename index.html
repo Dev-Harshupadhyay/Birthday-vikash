@@ -392,7 +392,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow" data-i18n="music.eyebrow">Birthday Soundtrack</p>
         <h2 class="section-title" data-i18n="music.title">Two Songs Dedicated To You</h2>
-        <p class="section-subtitle" data-i18n="music.subtitle">Tap either track to play. Add your own MP3 files inside the music folder as song.mp3 and song1.mp3.</p>
+        <p class="section-subtitle" data-i18n="music.subtitle">Plays a random track automatically on unlock — tap or scroll anywhere to start.</p>
       </div>
 
       <div class="tracks-grid reveal">
@@ -402,8 +402,8 @@
           </div>
           <div class="track-info">
             <span class="track-file">music/song.mp3</span>
-            <h3 class="track-name" data-i18n="music.t1.title">Birthday Song 1</h3>
-            <p class="track-desc" data-i18n="music.t1.desc">Replace music/song.mp3 with your favorite first birthday song.</p>
+            <h3 class="track-name" data-i18n="music.t1.title">Birthday Special Track 1</h3>
+            <p class="track-desc" data-i18n="music.t1.desc">Pujya Rajan Jee • Special celebration track.</p>
           </div>
           <span class="track-status" data-track-status="0" data-i18n="music.tapPlay">Play</span>
         </button>
@@ -414,8 +414,8 @@
           </div>
           <div class="track-info">
             <span class="track-file">music/song1.mp3</span>
-            <h3 class="track-name" data-i18n="music.t2.title">Birthday Song 2</h3>
-            <p class="track-desc" data-i18n="music.t2.desc">Replace music/song1.mp3 with your favorite second song.</p>
+            <h3 class="track-name" data-i18n="music.t2.title">Dhan - Dhan Bhaag Lalanwa</h3>
+            <p class="track-desc" data-i18n="music.t2.desc">Bhojpuri Classic • Celebration soundtrack.</p>
           </div>
           <span class="track-status" data-track-status="1" data-i18n="music.tapPlay">Play</span>
         </button>
@@ -429,7 +429,7 @@
 
   <!-- Subtle hint shown only when browser blocks midnight autoplay until first tap -->
   <button type="button" id="autoplay-hint" class="autoplay-hint" hidden data-i18n="music.autoplayHint">
-    Tap anywhere to start the birthday song
+    Tap or scroll anywhere to start the birthday song
   </button>
 
   <!-- STICKY MINI AUDIO PLAYER (Shown when unlocked) -->
@@ -450,7 +450,7 @@
     <div class="mp-center">
       <div class="mp-title-row">
         <span class="mp-eq" id="mp-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="mp-track-title" id="mp-track-title" data-i18n="music.t1.title">Birthday Song 1</span>
+        <span class="mp-track-title" id="mp-track-title" data-i18n="music.t1.title">Birthday Special Track 1</span>
         <span class="mp-time" id="mp-time">0:00 / 0:00</span>
       </div>
       <div class="mp-progress-wrap" id="mp-progress-wrap" role="slider" tabindex="0" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -492,7 +492,7 @@
   </div>
 
   <!-- Hidden HTML5 Audio Element -->
-  <audio id="audio-player" preload="metadata"></audio>
+  <audio id="audio-player" preload="auto" playsinline></audio>
 
   <script src="script.js"></script>
 </body>
